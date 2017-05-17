@@ -1,4 +1,8 @@
 
+## Will I be able to import my settings from nedit?
+
+At the current time, no. I wanted to break all X11 dependencies and that includes the Xresource system that Qt used for preference files. A tool to convert the settings may be created one day, but no effort has been made at this time.
+
 ## Why are some command line switches missing?
 
 Several of the original command line switches no longer make sense in a portable Qt application. Some examples of these are:
