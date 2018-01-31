@@ -1,7 +1,7 @@
 
 ## Will I be able to import my settings from nedit?
 
-At the current time, no. I wanted to break all X11 dependencies and that includes the Xresource system that Qt used for preference files. A tool to convert the settings may be created one day, but no effort has been made at this time.
+On Linux builds, a utility called `nedit-import` is provided which is able to import your settings from classic NEdit.
 
 ## Why are some command line switches missing?
 
