@@ -45,7 +45,7 @@ Once the build dependencies are all installed, and you have either downloaded th
 
 NOTE: a failure to hit enter, will cause it to not "lock in" what you typed.
 
-Ad this point, the environment should be set up correctly. You may click on the **Edit** button on the left toolbar, build with `Ctrl+Shift+B`, and run with `F5`.
+At this point, the environment should be set up correctly. You may click on the **Edit** button on the left toolbar, build with `Ctrl+Shift+B`, and run with `F5`.
 
 * You may get a message about "CMake configuration has changed on disk", it doesn't seem to matter which option you choose. It seems to just be a difference of forward-slashes vs. backslashes.
 
