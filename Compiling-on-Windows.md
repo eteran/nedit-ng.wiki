@@ -22,12 +22,11 @@ Once the build dependencies are all installed, and you have either downloaded th
 
 ![Configure Project](https://raw.githubusercontent.com/wiki/eteran/nedit-ng/images/ConfigureProject.png)
 
-
 * If you don't see options with "MSVC2017" in them, then Qt Creator did not find Visual Studio's compiler toolchain properly.
 * It is likely that Qt Creator will immediately try to run cmake, and will run into some errors regarding boost. These are fine for now...
 * In the vertical panel on left side of the screen, click the **Projects** button.
 
-Pic 2
+![Projects](https://raw.githubusercontent.com/wiki/eteran/nedit-ng/images/ProjectsButton.png)
 
 * You should then see a "Build Settings" screen, which will allow you to tell Qt Creator what extra cmake variables to set.
 
