@@ -50,4 +50,6 @@ Ad this point, the environment should be set up correctly. You may click on the 
 
 * You may get a message about "CMake configuration has changed on disk", it doesn't seem to matter which option you choose. It seems to just be a difference of forward-slashes vs. backslashes.
 
+**NOTE**: When running outside of the build environment, the nedit-ng.exe binary will need to have its dependant Qt DLLs copied to the same directory.
+
 
