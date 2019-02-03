@@ -32,11 +32,11 @@ Once the build dependencies are all installed, and you have either downloaded th
 
 * Click on "Add" and choose "Directory".
 
-Pic 3
+![Add](https://raw.githubusercontent.com/wiki/eteran/nedit-ng/images/BuildSettings.png)
 
 * A new "<Unset> option will be added to the top of the Key/Value list.
 
-Pic 4
+![Unset](https://raw.githubusercontent.com/wiki/eteran/nedit-ng/images/BuildSettings2.png)
 
 * Unfortunately, the UI is a little quirky so follow this part carefully.
 1. Double click on the "<UNSET>" key (the left one) and type `"BOOST_ROOT"` and then hit enter.
