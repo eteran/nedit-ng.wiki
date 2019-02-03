@@ -3,7 +3,7 @@ nedit-ng is generally coded to maximally source portable. Since the tools can be
 Dependency                                                     | Version Recommended
 -------------------------------------------------------------- | ----------------
 [Visual Studio](https://visualstudio.microsoft.com/downloads/) | >= 2017 Community Edition
-[Qt Creator] (https://www.qt.io/download)                      | >= 5.9
+[Qt Creator](https://www.qt.io/download)                       | >= 5.9
 [Boost](http://boost.org) (Headers Only)                       | >= 1.35
 [CMake](https://cmake.org)                                     | >= 3.0
 
