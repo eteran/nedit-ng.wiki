@@ -20,7 +20,7 @@ Once the build dependencies are all installed, and you have either downloaded th
 * Browse to the directory containing the **nedit-ng** source code, and select `CMakeLists.txt`
 * You will see a "Configure Project" screen, which should offer some options similar to "Desktop Qt 5.9.7 MSVC2017 64-bit", the defaults are typically fine, so you can select "Configure Project" on the lower right.
 
-Pic 1
+![Configure Project](https://raw.githubusercontent.com/wiki/eteran/nedit-ng/images/ConfigureProject.png)
 
 
 * If you don't see options with "MSVC2017" in them, then Qt Creator did not find Visual Studio's compiler toolchain properly.
