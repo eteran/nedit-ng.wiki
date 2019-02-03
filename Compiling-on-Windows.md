@@ -1,4 +1,4 @@
-nedit-ng is generally coded to maximally source portable. Since the tools can be acquired for free, this walkthrough will involve the following dependencies:
+**nedit-ng** is generally coded to maximally source portable. Since the tools can be acquired for free, this walkthrough will involve the following dependencies:
 
 Dependency                                                     | Version Recommended
 -------------------------------------------------------------- | ----------------
