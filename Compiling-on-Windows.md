@@ -19,4 +19,29 @@ Once the build dependencies are all installed, and you have either downloaded th
 * Choose **Open File or Project**
 * Browse to the directory containing the **nedit-ng** source code, and select `CMakeLists.txt`
 * You will see a "Configure Project" screen, which should offer some options similar to "Desktop Qt 5.9.7 MSVC2017 64-bit", the defaults are typically fine, so you can select "Configure Project" on the lower right.
+
+Pic 1
+
+
 * If you don't see options with "MSVC2017" in them, then Qt Creator did not find Visual Studio's compiler toolchain properly.
+* It is likely that Qt Creator will immediately try to run cmake, and will run into some errors regarding boost. These are fine for now...
+* In the vertical panel on left side of the screen, click the **Projects** button.
+
+Pic 2
+
+* You should then see a "Build Settings" screen, which will allow you to tell Qt Creator what extra cmake variables to set.
+
+* Click on "Add" and choose "Directory".
+
+Pic 3
+
+* A new "<Unset> option will be added to the top of the Key/Value list.
+
+Pic 4
+
+* Unfortunately, the UI is a little quirky so follow this part carefully.
+1. Double click on the "<UNSET>" key (the left one) and type `"BOOST_ROOT"` and then hit enter.
+2. Double click on the "<UNSET> value (the right one and type the path to where boost in installed (ex. `C:\Libraries\boost_1_68_0\` and then hit enter.
+3. then click "Apply Configuration Changes"
+
+NOTE: a failure to hit enter, will cause it to not "lock in" what you typed.
