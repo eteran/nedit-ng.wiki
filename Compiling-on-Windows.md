@@ -7,4 +7,6 @@ Dependency                                                     | Version Recomme
 [Boost](http://boost.org) (Headers Only)                       | >= 1.35
 [CMake](https://cmake.org)                                     | >= 3.0
 
-The boost requirement is header only, so you should only need to place the headers in a known location.
+The boost requirement is header only, so you should only need to place the headers in a known location. I installed them into `C:\Libraries\boost_1_68_0\`
+
+When installing Qt, make sure that the proper version of Qt's library are installed. For me, they are "msvc2017_64" and were installed in `C:\Qt`.
