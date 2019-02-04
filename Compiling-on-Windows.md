@@ -40,7 +40,7 @@ Once the build dependencies are all installed, and you have either downloaded th
 
 * Unfortunately, the UI is a little quirky so follow this part carefully.
 1. Double click on the `<UNSET>` key (the left one) and type `"BOOST_ROOT"` and then hit enter.
-2. Double click on the `<UNSET>` value (the right one and type the path to where boost in installed (ex. `C:\Libraries\boost_1_68_0\` and then hit enter.
+2. Double click on the `<UNSET>` value (the right one) and type the path to where boost in installed (ex. `C:\Libraries\boost_1_68_0\` and then hit enter.
 3. then click "Apply Configuration Changes"
 
 NOTE: a failure to hit enter, will cause it to not "lock in" what you typed.
