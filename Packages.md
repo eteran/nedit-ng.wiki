@@ -1,0 +1,1 @@
+There are no official packages yet, but some users have taken upon themselves to provide resources for others who do not want to compile Nedit-ng themselves.
