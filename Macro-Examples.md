@@ -37,3 +37,22 @@ Open xterm terminal and execute first argument in a csh shell. If first argument
             shell_command(term title geometry execute "'" command wait "'" , "")
         }
     }
+
+# Macro commands
+## xterm_csh command execution
+Run selected single line text with xterm_csh subroutine, or prompt for a command to be executed
+
+    if ( get_selection() != "" ) {
+      xterm_csh(get_selection())
+    } else {
+      command = string_dialog("Give semicolon separated commands to be executed in xterm")
+      xterm_csh(command)
+    }
+
+## multiline selection to be executed with xterm_csh 
+Replace newline characters with semicolon in selected text and execute with xterm_csh
+
+    lines=get_selection()
+    command = replace_in_string( lines, "\n", ";", "regex", "copy" )
+    xterm_csh(command)
+
