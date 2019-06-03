@@ -1,6 +1,8 @@
 # autoload.pm
 This file is automatically loaded from ~/.config/nedit.ng directory at startup and it contains user defined macro subroutines. These subroutines can be used in all macro commands.
 ## xterm_csh <command>
+Open xterm terminal and execute first argument in a csh shell. If first argument does not exist or is an empty string an interactive csh terminal window is started. Macro remains running until the xterm is closed.
+
     define xterm_csh {
         # first argument is command to be executed 
         command = $1
