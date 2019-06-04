@@ -56,3 +56,51 @@ Replace newline characters with semicolon in selected text and execute with xter
     command = replace_in_string( lines, "\n", ";", "regex", "copy" )
     xterm_csh(command)
 
+## VHDL if clause area select
+This macro selects code from current cursor position to next matching if clause end statement (else, elsif or end if). Nested if clauses are included in the selection. Comments are ignored.
+
+    # match for starting if clause
+    startmatch = "\\yif\\y"
+    # match for continued if clauses
+    contmatch  = "\\yelsif\\y|\\yelse\\y"
+    # match for ignoring start
+    nostart    = "\\yend\\s+if\\y"
+    # match for ending if clause
+    endmatch   = contmatch "|\\yend\\s+if\\y"
+    # match for comments that should not be considered
+    ignore     = "--.*"
+    
+    start      = $cursor
+    endsel     = $cursor
+    fcount     = 1
+    # repeat while inside if clauses
+    while ( fcount > 0 ) {
+        eol = search( "\n", endsel )
+        if ( eol < 0 ) {
+            # reached end of file
+            break
+        }
+        # taking one extra character to both ends for \\y to match 
+        line = get_range(endsel - 1, eol + 1)
+        # remove VHDL comment from line
+        line = replace_in_string( line, ignore, "", "regex", "copy" )
+        if ( search_string( line, nostart, 0, "regex" ) > -1 ) {
+            # do not increment if clause counter with "end if"
+        } else if ( search_string( line, startmatch, 0, "regex" ) > -1 ) {
+            # starting if clause found, so increment if clause counter
+            fcount = fcount + 1
+        }
+        if ( search_string( line, endmatch, 0, "regex" ) > -1 ) {
+            # end if clause found
+            fcount = fcount - 1
+            if ( fcount == 0 ) {
+                # matching end found, so select text and stop
+                select( start, search( endmatch, eol, "regex", "backward" ) + 1 )
+                break
+            } else if ( search_string( line, contmatch , 0, "regex" ) > -1 ) {
+                # increment counter due to continued elsif statment
+                fcount = fcount + 1
+            }
+        }
+        endsel = eol + 1
+    }
