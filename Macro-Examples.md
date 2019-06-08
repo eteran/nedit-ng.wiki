@@ -12,7 +12,7 @@ Open xterm terminal and execute first argument in a csh shell. If first argument
         if ( last_char == "\n") {
             command = replace_substring( command, $selection_end - 1 - $selection_start, $selection_end, "" )
         }
-    
+
         # if multiline command support is really wanted, replace following code lines with uncommented next line
         #command = replace_in_string( command, "\\n", ";", "regex", "copy" )
         if ( search_string( command, "\\n", 0 , "regex" ) > -1 ) {
@@ -113,3 +113,15 @@ Replacing first X with b and %${w}X with %0${w}X changes hex values to (zero fil
     numbered = shell_command( command, get_selection() )
     replace_selection(numbered)
 
+## leave lines containing selection
+Use shell grep command to remove all lines which don't contain selected text.
+Macro can be changed to remove lines with selected text by adding -v to grep command
+
+    leave = get_selection()
+    if ( search_string( leave, "\n", 0, "regex" ) > -1) {
+      dialog("Selection ust not conatin newline")
+    } else {
+      select(0, $text_length)
+      text = get_selection()
+      replace_range(0, $text_length, shell_command( "grep '" leave "'", text ))
+    }
