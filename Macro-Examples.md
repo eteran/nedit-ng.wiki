@@ -104,3 +104,12 @@ This macro selects code from current cursor position to next matching if clause 
         }
         endsel = eol + 1
     }
+
+## add line number to selected lines
+Example is for hexadecimal numbered lines with space indentation, used d in place of X for decimal numbers.
+Replacing first X with b and %${w}X with %0${w}X changes hex values to (zero filled) binary values.
+
+    command = "perl -e 'my @l = <STDIN>;$w=length sprintf \"%X\", $#l;map {printf \"%${w}X $_\", $i++} @l'"
+    numbered = shell_command( command, get_selection() )
+    replace_selection(numbered)
+
