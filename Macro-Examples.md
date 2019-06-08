@@ -125,3 +125,11 @@ Macro can be changed to remove lines with selected text by adding -v to grep com
       text = get_selection()
       replace_range(0, $text_length, shell_command( "grep '" leave "'", text ))
     }
+
+## remove consecutive identical lines in selection or in whole file
+
+    if ($selection_start == -1) {
+        replace_all("^(.*\\n)\\1+", "\\1", "regex")
+    } else {
+        replace_in_selection("^(.*\\n)\\1+", "\\1", "regex")
+    }
