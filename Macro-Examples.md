@@ -133,3 +133,15 @@ Macro can be changed to remove lines with selected text by adding -v to grep com
     } else {
         replace_in_selection("^(.*\\n)\\1+", "\\1", "regex")
     }
+
+## reverse selected characters order
+Use Perl to reverse order of the characters in selection
+
+    if ( get_selection() == "" ) {
+        dialog("Select text", "OK")
+    } else {
+        selStart = $selection_start
+        selEnd = $selection_end
+        reversed = shell_command("perl -e 'print scalar reverse q{"get_selection() "}'", "")
+        replace_range(selStart, selEnd, reversed)
+    }
