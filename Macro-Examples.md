@@ -145,3 +145,25 @@ Use Perl to reverse order of the characters in selection
         reversed = shell_command("perl -e 'print scalar reverse q{"get_selection() "}'", "")
         replace_range(selStart, selEnd, reversed)
     }
+
+## grep selected text from current directory files and goto selected line
+
+        if ($selection_start > -1) {
+          string = get_selection()
+        } else {
+          string = string_dialog("Give string to grep")
+        }
+        matches = shell_command("grep -ni '" string "' * 2>&1 | grep -v ^grep:", "")
+        if ( matches != "" ) {
+          selection = list_dialog( "Select a line to go", matches )
+          if ( selection != "" ) {
+            file = selection
+            file = replace_in_string(file, ":.*", "", "regex")
+            line = selection
+            line = replace_in_string(line, ":(\\d+).*", ":\\1", "regex")
+            line = replace_in_string(line, ".*:", "", "regex")
+            open($file_path file)
+            focus_window($file_path file)
+            goto_line_number(line)
+          }
+        }
