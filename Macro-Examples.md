@@ -167,3 +167,78 @@ Use Perl to reverse order of the characters in selection
             goto_line_number(line)
           }
         }
+## transpose selected text and align with space characters
+
+    text = get_selection()
+    lineCount = 0
+    while ( search_string( text, "\\n", 0, "regex" ) > -1 ) {
+      line = substring( text, 0, $search_end - 1 )
+      text = replace_substring(text, 0, $search_end, "")
+      if ( line != "" ) {
+        lineData[lineCount] = line
+        # replace tabulators with space
+        lineData[lineCount] = replace_in_string(lineData[lineCount], "^\\t+", " ", "regex", "copy")
+        # remove all tabulators and leading and trailing spaces
+        lineData[lineCount] = replace_in_string(lineData[lineCount], "^\\s+", "", "regex", "copy")
+        lineData[lineCount] = replace_in_string(lineData[lineCount], "\\s+$", "", "regex", "copy")
+        # replace all consecutive space characters with single space
+        lineData[lineCount] = replace_in_string(lineData[lineCount], "\\s\\s*", " ", "regex", "copy")
+    
+        itemCount = lineData[lineCount]
+        # remove all non-whitespace characters
+        itemCount = replace_in_string(itemCount, "\\S+", "", "regex", "copy")
+        # length of spaces is item count - 1
+        if ( itemCount < length(itemCount) + 1 ) {
+          itemCount = length(itemCount) + 1
+        }
+      }
+      lineCount = lineCount + 1
+    }
+    for (i = 0; i < lineCount; i++) {
+      colWidth[i] = 0
+      transposedIndex = 0
+      while ( search_string( lineData[i], "\\s", 0, "regex" ) > -1 ) {
+        transposedItem = substring( lineData[i], 0, $search_end - 1 )
+        lineData[i] = replace_substring( lineData[i], 0, $search_end, "" )
+        if ( colWidth[i] < length(transposedItem) ) {
+          colWidth[i] = length(transposedItem)
+        }
+        if ( i == 0 ) { 
+          transposedData[transposedIndex] = transposedItem
+        } else {
+          transposedData[transposedIndex] = transposedData[transposedIndex] " " transposedItem
+        }
+        transposedIndex = transposedIndex + 1
+      }
+      if ( i == 0 ) { 
+        transposedData[transposedIndex] = lineData[i]
+      } else {
+        transposedData[transposedIndex] = transposedData[transposedIndex] " " lineData[i]
+      }
+      if ( colWidth[i] < length(lineData[i]) ) {
+        colWidth[i] = length(lineData[i])
+      }
+      transposedIndex = transposedIndex + 1
+      while ( transposedIndex < itemCount ) {
+        transposedData[transposedIndex] = " "
+        transposedIndex = transposedIndex + 1
+      }
+    }
+    # creating transposed data with space alignment
+    newLines = ""
+    for (i = 0; i < itemCount; i++) {
+      itemArr = split(transposedData[i], " ")
+      for ( item in itemArr ) {
+        # adding space to align data
+        for ( j = 0; j < colWidth[item] - length(itemArr[item]); j++ ) {
+          newLines = newLines " "
+        }
+        newLines = newLines itemArr[item]
+        # add space unless last item in line
+        if ( item < lineCount - 1 ) {
+            newLines = newLines " "
+        }
+      }
+      newLines = newLines "\n"
+    }
+    replace_selection(newLines)
