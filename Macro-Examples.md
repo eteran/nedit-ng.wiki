@@ -265,7 +265,7 @@ Tabulators are considered as single characters, so alignment will most likely fa
     # second iteration, now in the numerical order of the lines in the associative array
     for ( i = 0; i < itemArr[] ; i++ ) {
       itemDistance = search_string( itemArr[i], matchString, 0, "regex" )
-      # create space fileer to be added before the string of alignment in each line
+      # create space filler to be added before the string of alignment in each line
       if ( ( itemDistance > -1 ) && ( itemDistance < maxDistance ) ) {
         fillSpaces = ""
         for ( j = 1; j <= maxDistance - itemDistance; j++ ) {
