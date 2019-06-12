@@ -242,3 +242,38 @@ Use Perl to reverse order of the characters in selection
       newLines = newLines "\n"
     }
     replace_selection(newLines)
+
+## align lines at given string
+Tabulators are considered as single characters, so alignment will most likely fail if tabulators exist in the selected lines
+
+    matchString = string_dialog("Give string of alignment")
+    # allow using spacial characters as alignment, must be escaped for regex
+    matchString = replace_in_string( matchString, "([\(\)\{\}<>])", "\\\\\\1", "regex", "copy" )
+    maxDistance = 0
+    selectedText = get_selection()
+    # remove last newline to avoid extra newline at the end of replaced text
+    selectedText = replace_in_string( selectedText, "\\n$", "", "regex", "copy" )
+    itemArr = split(selectedText, "\n")
+    # iterate through all lines and check longest distance to alignment string
+    for ( item in itemArr ) {
+      itemDistance = search_string( itemArr[item], matchString, 0, "regex" )
+      if ( itemDistance > maxDistance ) {
+        maxDistance = itemDistance
+      }
+    }
+    newLines = ""
+    # second iteration, now in the numerical order of the lines in the associative array
+    for ( i = 0; i < itemArr[] ; i++ ) {
+      itemDistance = search_string( itemArr[i], matchString, 0, "regex" )
+      # create space fileer to be added before the string of alignment in each line
+      if ( ( itemDistance > -1 ) && ( itemDistance < maxDistance ) ) {
+        fillSpaces = ""
+        for ( j = 1; j <= maxDistance - itemDistance; j++ ) {
+          fillSpaces = fillSpaces " "
+        }
+        itemArr[i] = replace_in_string( itemArr[i], matchString, fillSpaces matchString, "regex", "copy" )
+      }
+      # add modified or the original line with a newline
+      newLines = newLines itemArr[i] "\n"
+    }
+    replace_selection(newLines)
