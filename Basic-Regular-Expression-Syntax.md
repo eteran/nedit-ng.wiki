@@ -34,7 +34,7 @@ Anchors are assertions that you are at a very specific position within the searc
 
 Note that the `\B` token ensures that neither the left nor the right character are delimiters, **or** that both left and right characters are delimiters. The left word anchor checks whether the previous character is a delimiter and the next character is not. The right word anchor works in a similar way.
 
-Note that word delimiters are user-settable, and defined by the X resource wordDelimiters, cf. <a href="30.html">X Resources</a>.
+Note that word delimiters are user-settable, and defined by the config file entry nedit.wordDelimiters.
 
 ## Quantifiers
 Quantifiers specify how many times the previous regular expression atom may be matched in the search text.  Some quantifiers can produce a large performance penalty, and can in some instances completely lock up NEdit.  To prevent this, avoid nested quantifiers, especially those of the maximal matching type (see below.)
