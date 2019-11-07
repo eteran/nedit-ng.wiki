@@ -7,7 +7,7 @@ Tokens can be grouped together using one of a number of grouping constructs, the
 A regex can also be organized into a list of alternatives by separating each alternative with pipe characters, `|`.  This is called alternation.  A match will be attempted for each alternative listed, in the order specified, until the match results or the list of alternatives is exhausted (see <a href="Alternation">Alternation</a> section below.)
 
 ## The 'Any' Character
-If a dot `.` appears in a regex, it means to match any character exactly once.  By default, dot will not match a newline character, but this behavior can be changed (see help topic [[Parenthetical Constructs]], under the heading, Matching Newlines).
+If a dot `.` appears in a regex, it means to match any character exactly once.  By default, dot will not match a newline character, but this behavior can be changed (see help topic [[(Regex)-Parenthetical-Constructs]], under the heading, Matching Newlines).
 
 ## Character Classes
 A character class, or range, matches exactly one character of text, but the candidates for matching are limited to those specified by the class.  Classes come in two flavors as described below:
