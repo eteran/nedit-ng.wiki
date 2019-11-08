@@ -21,9 +21,9 @@ There are some special characters that are  difficult or impossible to type. Man
 </dl>
 
 ## Octal and Hex Escape Sequences
-Any ASCII (or EBCDIC) character, except null, can be specified by using either an octal escape or a hexadecimal escape, each beginning with `\0` or `\x` (or `\X`), respectively.  For example, `\052` and `\X2A` both specify the `'*'` character.  Escapes for null (`\00` or `\x0`) are not valid and will generate an error message.  Also, any escape that exceeds `\0377` or `\xFF` will either cause an error or have any additional character(s) interpreted literally. For example, `\0777` will be interpreted as `\077` (a `'?'` character) followed by `'7'` since `\0777` is greater than `\0377`.
+Any ASCII (or EBCDIC) character, except null, can be specified by using either an octal escape or a hexadecimal escape, each beginning with `\0` or `\x` (or `\X`), respectively.  For example, `\052` and `\X2A` both specify the `*` character.  Escapes for null (`\00` or `\x0`) are not valid and will generate an error message.  Also, any escape that exceeds `\0377` or `\xFF` will either cause an error or have any additional character(s) interpreted literally. For example, `\0777` will be interpreted as `\077` (a `?` character) followed by `7` since `\0777` is greater than `\0377`.
 
-An invalid digit will also end an octal or hexadecimal escape.  For example, `\091` will cause an error since `'9'` is not within an octal escape's range of allowable digits (0-7) and truncation before the `'9'` yields `\0` which is invalid.
+An invalid digit will also end an octal or hexadecimal escape.  For example, `\091` will cause an error since `9` is not within an octal escape's range of allowable digits (0-7) and truncation before the `9` yields `\0` which is invalid.
 
 
 ## Shortcut Escape Sequences
@@ -33,7 +33,7 @@ NEdit defines some escape sequences that are handy shortcuts for commonly used c
 <tr><th>\d</th><td>digits</td><td>0-9</td>
 <tr><th>\l</th><td>letters</td><td>a-z, A-Z, and locale dependent letters</td>
 <tr><th>\s</th><td>whitespace</td><td>\t, \r, \v, \f, and space</td>
-<tr><th>\w</th><td>word characters</td><td>letters, digits, and underscore, '_'</td>
+<tr><th>\w</th><td>word characters</td><td>letters, digits, and underscore, `_`</td>
 </table>
 
 `\D`, `\L`, `\S`, and `\W` are the same as the lowercase versions except that the resulting character class is negated.  For example, \d is equivalent to `[0-9]`, while `\D` is equivalent to `[^0-9]`.
