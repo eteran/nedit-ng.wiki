@@ -24,4 +24,4 @@ August 2006, O'Reilly &amp; Associates
 ISBN 0-596-52812-4
 </address>
 
-The first end second editions of this book are still useful for a basic introduction to regexes and contain many useful tips and tricks.
+The first and second editions of this book are still useful for a basic introduction to regexes and contain many useful tips and tricks.
