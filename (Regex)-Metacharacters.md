@@ -1,6 +1,6 @@
 
 ## Escaping Metacharacters
-In a regular expression (regex), most ordinary characters match themselves. For example, `ab%` would match anywhere 'a' followed by 'b' followed by '%' appeared in the text.  Other characters don't match themselves but are metacharacters. For example, the backslash is a special metacharacter which 'escapes' or changes the meaning of the character following it. Thus, to match a literal backslash would require a regular expression to have two backslashes in sequence. NEdit provides the following escape sequences so that metacharacters that are used by the regex syntax can be specified as ordinary characters.
+In a regular expression (regex), most ordinary characters match themselves. For example, `ab%` would match anywhere `a` followed by `b` followed by `%` appeared in the text.  Other characters don't match themselves but are metacharacters. For example, the backslash is a special metacharacter which 'escapes' or changes the meaning of the character following it. Thus, to match a literal backslash would require a regular expression to have two backslashes in sequence. NEdit provides the following escape sequences so that metacharacters that are used by the regex syntax can be specified as ordinary characters.
 
     \(  \)  \-  \[  \]  \<  \>  \{  \}
     \.  \|  \^  \$  \*  \+  \?  \&  \\
@@ -29,14 +29,12 @@ An invalid digit will also end an octal or hexadecimal escape.  For example, `\0
 ## Shortcut Escape Sequences
 NEdit defines some escape sequences that are handy shortcuts for commonly used character classes.
 
-
 <table>
 <tr><th>\d</th><td>digits</td><td>0-9</td>
 <tr><th>\l</th><td>letters</td><td>a-z, A-Z, and locale dependent letters</td>
 <tr><th>\s</th><td>whitespace</td><td>\t, \r, \v, \f, and space</td>
 <tr><th>\w</th><td>word characters</td><td>letters, digits, and underscore, '_'</td>
 </table>
-
 
 `\D`, `\L`, `\S`, and `\W` are the same as the lowercase versions except that the resulting character class is negated.  For example, \d is equivalent to `[0-9]`, while `\D` is equivalent to `[^0-9]`.
 
