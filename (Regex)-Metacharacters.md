@@ -8,7 +8,6 @@ In a regular expression (regex), most ordinary characters match themselves. For 
 ## Special Control Characters
 There are some special characters that are  difficult or impossible to type. Many of these characters can be constructed as a sort of metacharacter or sequence by preceding a literal character with a backslash. NEdit recognizes the following special character sequences:
 
-
 <dl>
 <dt>\a</dt><dd>alert (bell)</dd>
 <dt>\b</dt><dd>backspace</dd>
@@ -25,7 +24,6 @@ Any ASCII (or EBCDIC) character, except null, can be specified by using either a
 
 An invalid digit will also end an octal or hexadecimal escape.  For example, `\091` will cause an error since `9` is not within an octal escape's range of allowable digits (0-7) and truncation before the `9` yields `\0` which is invalid.
 
-
 ## Shortcut Escape Sequences
 NEdit defines some escape sequences that are handy shortcuts for commonly used character classes.
 
@@ -36,14 +34,12 @@ NEdit defines some escape sequences that are handy shortcuts for commonly used c
 <tr><th>\w</th><td>word characters</td><td>letters, digits, and underscore, `_`</td>
 </table>
 
-`\D`, `\L`, `\S`, and `\W` are the same as the lowercase versions except that the resulting character class is negated.  For example, \d is equivalent to `[0-9]`, while `\D` is equivalent to `[^0-9]`.
+`\D`, `\L`, `\S`, and `\W` are the same as the lowercase versions except that the resulting character class is negated.  For example, `\d` is equivalent to `[0-9]`, while `\D` is equivalent to `[^0-9]`.
 
 These escape sequences can also be used within a character class.  For example, `[\l_]` is the same as `[a-zA-Z_]`, extended with possible locale-dependent letters. The escape sequences for special characters and octal and hexadecimal escapes are also valid within a class.
 
-
 ## Word Delimiter Tokens
 Although not strictly a character class, the following escape sequences behave similarly to character classes:
-
 
 <dl>
 <dt>\y</dt><dd>Word delimiter character</dd>
