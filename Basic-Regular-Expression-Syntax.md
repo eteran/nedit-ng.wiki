@@ -4,7 +4,7 @@ A regex is a specification of a pattern to be matched in the searched text. This
 
 Tokens can be grouped together using one of a number of grouping constructs, the most common being plain parentheses.  Tokens that are grouped in this way are also collectively considered to be a regex atom, since this new larger atom may also be modified by a quantifier.
 
-A regex can also be organized into a list of alternatives by separating each alternative with pipe characters, `|`.  This is called alternation.  A match will be attempted for each alternative listed, in the order specified, until the match results or the list of alternatives is exhausted (see <a href="Alternation">Alternation</a> section below.)
+A regex can also be organized into a list of alternatives by separating each alternative with pipe characters, `|`.  This is called alternation.  A match will be attempted for each alternative listed, in the order specified, until the match results or the list of alternatives is exhausted (see <a href="#alternation">Alternation</a> section below.)
 
 ## The 'Any' Character
 If a dot `.` appears in a regex, it means to match any character exactly once.  By default, dot will not match a newline character, but this behavior can be changed (see help topic [[(Regex)-Parenthetical-Constructs]], under the heading, Matching Newlines).
