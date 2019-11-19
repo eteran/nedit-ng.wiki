@@ -25,11 +25,11 @@ The characters that are considered special within a class specification are diff
 Anchors are assertions that you are at a very specific position within the search text.  NEdit regular expressions support the following anchor tokens:
 
 <dl>
-<dt>`^`</dt><dd>Beginning of line</dd>
-<dt>`$`</dt><dd>End of line</dd>
-<dt>`&lt;`</dt><dd>Left word boundary</dd>
-<dt>`&gt;`</dt><dd>Right word boundary</dd>
-<dt>`\B`</dt><dd>Not a word boundary</dd>
+<dt>^</dt><dd>Beginning of line</dd>
+<dt>$</dt><dd>End of line</dd>
+<dt>&lt;</dt><dd>Left word boundary</dd>
+<dt>&gt;</dt><dd>Right word boundary</dd>
+<dt>\B</dt><dd>Not a word boundary</dd>
 </dl>
 
 Note that the `\B` token ensures that neither the left nor the right character are delimiters, **or** that both left and right characters are delimiters. The left word anchor checks whether the previous character is a delimiter and the next character is not. The right word anchor works in a similar way.
@@ -42,23 +42,23 @@ Quantifiers specify how many times the previous regular expression atom may be m
 The following quantifiers are maximal matching, or "greedy", in that they match as much text as possible (but don't exclude shorter matches if that is necessary to achieve an overall match).
 
 <dl>
-<dt>`*`</dt><dd>Match zero or more</dd>
-<dt>`+`</dt><dd>Match one  or more</dd>
-<dt>`?`</dt><dd>Match zero or one</dd>
+<dt>*</dt><dd>Match zero or more</dd>
+<dt>+</dt><dd>Match one  or more</dd>
+<dt>?</dt><dd>Match zero or one</dd>
 </dl>
 
 The following quantifiers are minimal matching, or "lazy", in that they match as little text as possible (but don't exclude longer matches if that is necessary to achieve an overall match).
 
 <dl>
-<dt>`*?`</dt><dd>Match zero or more</dd>
-<dt>`+?`</dt><dd>Match one  or more</dd>
-<dt>`??`</dt><dd>Match zero or one</dd>
+<dt>*?</dt><dd>Match zero or more</dd>
+<dt>+?</dt><dd>Match one  or more</dd>
+<dt>??</dt><dd>Match zero or one</dd>
 </dl>
 
 One final quantifier is the counting quantifier, or brace quantifier. It takes the following basic form:
 
 <dl>
-<dt>`{min,max}`</dt><dd>Match from 'min' to 'max' times the previous regular expression atom.</dd>
+<dt>{min,max}</dt><dd>Match from 'min' to 'max' times the previous regular expression atom.</dd>
 </dl>
 
 If 'min' is omitted, it is assumed to be zero.  If 'max' is omitted, it is assumed to be infinity.  Whether specified or assumed, 'min' must be less than or equal to 'max'.  Note that both 'min' and 'max' are limited to `65535`.  If both are omitted, then the construct is the same as `*`.   Note that `{,}` and `{}` are both valid brace constructs.  A single number appearing without a comma, e.g. `{3}` is short for the `{min,min}` construct, or to match exactly 'min' number of times.
@@ -66,11 +66,10 @@ If 'min' is omitted, it is assumed to be zero.  If 'max' is omitted, it is assum
 The quantifiers `{1}` and `{1,1}` are accepted by the syntax, but are optimized away since they mean to match exactly once, which is redundant information.  Also, for efficiency, certain combinations of 'min' and 'max' are converted to either `*`, `+`, or `?` as follows:
 
 <dl>
-<dt>`{} {,} {0,}`</dt><dd>*</dd>
-<dt>`{1,}`</dt><dd>+</dd>
-<dt>`{,1} {0,1}`</dt><dd>?</dd>
+<dt>{} {,} {0,}</dt><dd>*</dd>
+<dt>{1,}</dt><dd>+</dd>
+<dt>{,1} {0,1}</dt><dd>?</dd>
 </dl>
-
 
 Note that `{0}` and `{0,0}` are meaningless and will generate an error message at regular expression compile time.
 
