@@ -13,8 +13,8 @@ If a dot `.` appears in a regex, it means to match any character exactly once.  
 A character class, or range, matches exactly one character of text, but the candidates for matching are limited to those specified by the class.  Classes come in two flavors as described below:
 
 <dl>
-<dt>`[...]`</dt><dd>Regular class, match only characters listed.</dd>
-<dt>`[^...]`</dt><dd>Negated class, match only characters <em>not</em> listed.</dd>
+<dt>[...]</dt><dd>Regular class, match only characters listed.</dd>
+<dt>[^...]</dt><dd>Negated class, match only characters <em>not</em> listed.</dd>
 </dl>
 
 As with the dot token, by default negated character classes do not match newline, but can be made to do so.
@@ -25,11 +25,11 @@ The characters that are considered special within a class specification are diff
 Anchors are assertions that you are at a very specific position within the search text.  NEdit regular expressions support the following anchor tokens:
 
 <dl>
-<dt>`^`</dt><dd>Beginning of line</dd>
-<dt>`$`</dt><dd>End of line</dd>
-<dt>`<`</dt><dd>Left word boundary</dd>
-<dt>`>`</dt><dd>Right word boundary</dd>
-<dt>`\B`</dt><dd>Not a word boundary</dd>
+<dt>^</dt><dd>Beginning of line</dd>
+<dt>$</dt><dd>End of line</dd>
+<dt>&lt;</dt><dd>Left word boundary</dd>
+<dt>&gt;</dt><dd>Right word boundary</dd>
+<dt>\B</dt><dd>Not a word boundary</dd>
 </dl>
 
 Note that the `\B` token ensures that neither the left nor the right character are delimiters, **or** that both left and right characters are delimiters. The left word anchor checks whether the previous character is a delimiter and the next character is not. The right word anchor works in a similar way.
