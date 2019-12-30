@@ -153,7 +153,7 @@ Use Perl to reverse order of the characters in selection
         } else {
           string = string_dialog("Give string to grep")
         }
-        matches = shell_command("grep -ni '" string "' * 2>&1 | grep -v ^grep:", "")
+        matches = shell_command("grep -ni '" string "' * | grep -v ^grep:", "")
         if ( matches != "" ) {
           selection = list_dialog( "Select a line to go", matches )
           if ( selection != "" ) {
