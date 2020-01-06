@@ -1,7 +1,7 @@
 # autoload.nm
-This file is automatically loaded from the `~/.config/nedit-ng` directory at startup and it contains user defined macro subroutines. These subroutines can be used in all macro commands.
+This file is automatically loaded from the `~/.config/nedit-ng` directory at startup and it contains user-defined macro subroutines. These subroutines can be used in all macro commands.
 ## xterm_csh <command>
-Open xterm terminal and execute first argument in a csh shell. If first argument does not exist or is an empty string an interactive csh terminal window is started. Macro remains running until the xterm is closed.
+Open xterm terminal and execute the first argument in a csh shell. If the first argument does not exist or is an empty string an interactive csh terminal window is started. Macro remains running until the xterm is closed.
 
     define xterm_csh {
         # first argument is command to be executed 
@@ -40,7 +40,7 @@ Open xterm terminal and execute first argument in a csh shell. If first argument
 
 # Macro commands
 ## xterm_csh command execution
-Run selected single line text with xterm_csh subroutine, or prompt for a command to be executed
+Run selected single-line text with xterm_csh subroutine, or prompt for a command to be executed
 
     if ( get_selection() != "" ) {
       xterm_csh(get_selection())
@@ -57,7 +57,7 @@ Replace newline characters with semicolon in selected text and execute with xter
     xterm_csh(command)
 
 ## VHDL if clause area select
-This macro selects code from current cursor position to next matching if clause end statement (else, elsif or end if). Nested if clauses are included in the selection. Comments are ignored.
+This macro selects code from the current cursor position to next matching if clause end statement (else, elsif or end if). Nested if clauses are included in the selection. Comments are ignored.
 
     # match for starting if clause
     startmatch = "\\yif\\y"
@@ -106,8 +106,8 @@ This macro selects code from current cursor position to next matching if clause 
     }
 
 ## add line number to selected lines
-Example is for hexadecimal numbered lines with space indentation, used d in place of X for decimal numbers.
-Replacing first X with b and %${w}X with %0${w}X changes hex values to (zero filled) binary values.
+This example is for hexadecimal numbered lines with space indentation, used d in place of X for decimal numbers.
+Replacing first X with b and %${w}X with %0${w}X changes hex values to (zero-filled) binary values.
 
     command = "perl -e 'my @l = <STDIN>;$w=length sprintf \"%X\", $#l;map {printf \"%${w}X $_\", $i++} @l'"
     numbered = shell_command( command, get_selection() )
@@ -126,7 +126,7 @@ Macro can be changed to remove lines with selected text by adding -v to grep com
       replace_range(0, $text_length, shell_command( "grep '" leave "'", text ))
     }
 
-## remove consecutive identical lines in selection or in whole file
+## remove consecutive identical lines in a selection or in the whole file
 
     if ($selection_start == -1) {
         replace_all("^(.*\\n)\\1+", "\\1", "regex")
@@ -135,7 +135,7 @@ Macro can be changed to remove lines with selected text by adding -v to grep com
     }
 
 ## reverse selected characters order
-Use Perl to reverse order of the characters in selection
+Use Perl to reverse order of the characters in a selection
 
     if ( get_selection() == "" ) {
         dialog("Select text", "OK")
@@ -243,7 +243,7 @@ Use Perl to reverse order of the characters in selection
     }
     replace_selection(newLines)
 
-## align lines at given string
+## align lines at a given string
 Tabulators are considered as single characters, so alignment will most likely fail if tabulators exist in the selected lines
 
     matchString = string_dialog("Give string of alignment")
