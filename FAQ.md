@@ -1,6 +1,6 @@
 ## Where can I find documentation?
 
-The original NEdit documentation has been updated and made available online here (https://eteran.github.io/nedit-ng/)! It is still a work in progress, but it is now searchable and easily available.
+The original NEdit documentation has been updated and made available online at [https://eteran.github.io/nedit-ng/](https://eteran.github.io/nedit-ng/) It is still a work in progress, but it is now searchable and easily available.
 
 ## Will I be able to import my settings from nedit?
 
