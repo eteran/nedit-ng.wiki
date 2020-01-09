@@ -12,7 +12,7 @@ Several of the original command-line switches no longer make sense in a portable
 
 * `-display`, not all platforms have a concept of a display, and for UNIX platforms, this is already handled with the `DISPLAY` environment variable. So no special handling is really needed.
 * `-xrm`, nedit-ng does not use X resource files anymore, instead, everything will be stored in the config file which by default will be found in `$HOME/.config/nedit-ng/config.ini`
-* `-background` and `-foreground`, these options affected some of the color choices for Motif's widgets. Since we no longer use Motif, these are out of date. We will eventually have full theme support using Qt Style Sheets
+* `-background` and `-foreground`, these options affected some of the color choices for Motif's widgets. Since we no longer use Motif, these are out of date.
 
 
 
