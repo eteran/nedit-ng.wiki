@@ -1,0 +1,1 @@
+Developing a Wiki page here describing how to build on Mac, Catalina 10.15.7
