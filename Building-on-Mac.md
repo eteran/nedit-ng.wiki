@@ -12,7 +12,7 @@ The Mac had Xcode 12.1 installed (latest for Catalina), also the Xcode Command-L
 
 Download the nedit-ng source, from the green button labelled "Code" at https://github.com/eteran/nedit-ng . This downloads file `nedit-ng-master.zip`.
 
-We will assume from here on `nedit-ng-master.zip` is in your home directory, denoted here as ~ or $HOME, but it could be anywhere.
+We will assume from here on `nedit-ng-master` is in your home directory, denoted here as ~ or $HOME, but it could be anywhere.
 
 Check if you have `cmake` installed, with `cmake --version`. The version should be 3.0 or later. If you need to install `cmake`, do this:
 
@@ -28,7 +28,7 @@ Use the following to install Homebrew:
 
 `mkdir homebrew && curl -L https://github.com/Homebrew/brew/tarball/master | tar xz --strip 1 -C homebrew`
 
-Note, I already had `brew` installed from eons ago, so I just used `brew update` to update it.
+(I already had `brew` installed from eons ago, so I just used `brew update` to update it).
 
 
 ```
