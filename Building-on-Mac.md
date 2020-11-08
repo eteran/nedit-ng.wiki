@@ -1,49 +1,80 @@
 ```
-Developing a Wiki page here describing how to build nedit-ng on Mac
-06 Nov 2020:  Started this Wiki page.
-07 Nov 2020:  More work on it.
-08 Nov 2020:  I'm going to install nedit-ng on a more or less virgin Mac on Mojave 10.14.6 to check a more everyday install.
+06 Nov 2020:  Started this Wiki page, documenting a Catalina 10.5.7 install.
+08 Nov 2020:  Also installed nedit-ng on a more or less virgin Mac on Mojave 10.14.6 to check a more everyday install.
 ```
 
-This documents a build of nedit-ng on MacOS Catalina 10.15.7 in November 2020. 
+Part 1 of this page documents the build and install of nedit-ng on a fairly unmodified non-developer's Macbook, running Mojave 10.14.6
 
-The Mac had Xcode 12.1 installed (latest for Catalina), also the Xcode Command-Line tools. To be sure those tools are installed, try `xcode-select --install` to install them. _(Actually, I don't know if Xcode or the Xcode Command-Line tools are really needed - to be checked)._
+Part 2 documents the same on a MacOS Catalina 10.15.7, which already has Xcode installed and multitudes of software and tools. All done in November 2020. 
 
-Download the nedit-ng source, from the green button labelled "Code" at https://github.com/eteran/nedit-ng . This downloads file `nedit-ng-master.zip`.
+***
 
-We will assume from here on `nedit-ng-master` is in your home directory, denoted here as ~ or $HOME, but it can be anywhere.
+### Mojave 10.14.6
 
-Check if you have `cmake` installed, with `cmake --version`. The version should be 3.0 or later. If you need to install `cmake`, do this:
+Download `nedit-ng-master.zip` from the green button labelled "Code" at https://github.com/eteran/nedit-ng. Unzip into any convenient location.
 
-Install Cmake from https://cmake.org/  This installs a full Gui-based app. We only need the command-line tools here. Add these to your `$HOME/.bash_profile` with a line like:
-`PATH=$PATH:/Applications/CMake.app/Contents/bin`
+You will need the base set of Xcode command-line tools. To get these, in a Terminal shell type `xcode-select --install`
 
-If you think you need to get the Cmake tools _ahead_ of the standard Mac commands, perhaps because there's an older cmake in the system, put the new bin ahead of the existing search path with:
-`PATH=/Applications/CMake.app/Contents/bin:$PATH` You need to restart your Terminal shell for PATH changes to take effect - just open a new Terminal tab with Cmd-T is the easiest.
+A basic check that they have installed ok is: type `make` and `make --help`. (You will need 'make' later).
 
-The remaining packages can be easily installed with Homebrew. (See https://brew.sh/ for general background, and https://docs.brew.sh/Installation for installation info). _Actually homebrew can install cmake as well, but I didn't take that route._
+Next we install Homebrew. For background, see https://brew.sh/  and  https://osxdaily.com/2018/03/07/how-install-homebrew-mac-os/  This is a very reputable repository of all sorts of Mac/Linux tools.
 
-Use the following to install Homebrew:
-
-_(to be elaborated .. there are a number of ways to install homebrew. I already had brew installed from eons ago, so I just used `brew update` to update it)._
-
-
+To install Homebrew, use the command 
 ```
-Still to do:
- - check if you already have bison, Qt, boost, and check the revs
- - if needed use brew to install bison, Qt, Boost.
- - use cmake and make to build nedit-ng
-   - cd nedit-ng-master
-   - mkdir build ; cd build
-   - cmake ..
-   - make
- - copy the binaries (nedit-ng, nc-ng, import-ng) to where you prefer them, perhaps $HOME/mybin, make sure they're in your PATH
- - import your old nedit settings and macros with 'nedit-import nedit.rc'
- - set preferred colour schemes in themes.xml
- - set preferred font and size from the Nedit-ng Preferences menu.
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"
+```  
+You may need your system administrator password. This may take a few minutes to download and build.
 
+Type `brew` to be sure you have it, and can find it in your search PATH. For good measure type `brew update` to be sure it's up-to-date. 
 
+Next install cmake with `brew install cmake`.  Type `cmake` , `cmake --version` , `cmake --help` to check all is good.
+
+Now install bison with `brew install bison`. The install may end with a suggested command to ensure that this bison (and not some older one you may already have) is found first in your search PATH. Example:
+```
+echo 'export PATH="/usr/local/opt/bison/bin:$PATH"' >> /Users/myusername/.bash_profile
+```
+Issue that command in the Terminal, start a new Terminal tab with Cmd-T, and check all good with `bison --version`. You can check your PATH environment variable with `printenv PATH`. These are the locations the bash or zsh shell searches for commands.
+
+Next install the Boost C++ library with `brew install boost`. Again there may be an addition to your PATH suggested.
+
+Next install the latest Qt5 library with `brew install qt5`. There may be an addition to PATH suggested.
+
+Now we have all the tools and libaries we need. Build and install nedit-ng with ..
+```
+cd nedit-ng
+mkdir build
+cd build
+cmake ..
+make
+make install
 ```
 
+Copy the binaries `nedit-ng`, `nc-ng` , `nedit-import` to where you would like them, perhaps `$HOME/mybin`, or `/usr/local/bin`. Make sure that location is in your PATH.
 
-_Notes: the shell in use was bash, I have not transitioned to zsh yet. I only upgraded to Catalina last week._
+
+*  Import your old nedit settings and macros with `nedit-import nedit.rc`
+*  Set preferred font and size from the Nedit-ng Preferences menu.
+*  Set preferred colour schemes in `themes.xml`, found in `~/Library/Preferences/nedit-ng`
+
+All done !
+
+***
+
+### Catalina 10.15.7
+
+The Catalina Mac had Xcode 12.1 already installed (latest for Catalina), and also the Xcode Command-Line tools. 
+
+Download the nedit-ng source as above, and unzip.
+
+Cmake was already installed as a full Gui aplication from https://cmake.org/  We only need the command-line tools here. Add these to your path in `$HOME/.bash_profile` with a line like:
+`PATH=/Applications/CMake.app/Contents/bin:$PATH:`
+This will put the tools in front of any older version that may already be on your PATH.  
+
+Install Homebrew as above. 
+Install Bison, Boost, Qt5 as above with the `brew` command. 
+Build nedit-ng as above.
+
+_To do: Put the whole sequence as one "script" block._
+
+***
+
