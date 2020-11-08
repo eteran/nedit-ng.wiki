@@ -33,7 +33,7 @@ Now install bison with `brew install bison`. The install may end with a suggeste
 ```
 echo 'export PATH="/usr/local/opt/bison/bin:$PATH"' >> /Users/myusername/.bash_profile
 ```
-Issue that command in the Terminal, start a new Terminal tab with Cmd-T, and check all good with `bison --version`. You can check your PATH environment variable with `printenv PATH`. These are the locations the bash or zsh shell searches for commands.
+Issue that command in the Terminal, start a new Terminal tab with Cmd-T (to force a new shell to start up and use the new PATH), and check all good with `bison --version`. You can check your PATH environment variable with `printenv PATH`. These are the locations the bash or zsh shell searches for commands.
 
 Next install the Boost C++ library with `brew install boost`. Again there may be an addition to your PATH suggested.
 
