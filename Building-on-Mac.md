@@ -1,7 +1,3 @@
-```
-06 Nov 2020:  Started this Wiki page, documenting a Catalina 10.5.7 install.
-08 Nov 2020:  Also installed nedit-ng on a more or less virgin Mac on Mojave 10.14.6 to check a more everyday install.
-```
 
 Part 1 of this page documents the build and install of nedit-ng on a fairly unmodified non-developer's Macbook, running Mojave 10.14.6
 
@@ -34,6 +30,8 @@ Now install bison with `brew install bison`. The install may end with a suggeste
 echo 'export PATH="/usr/local/opt/bison/bin:$PATH"' >> /Users/myusername/.bash_profile
 ```
 Issue that command in the Terminal, start a new Terminal tab with Cmd-T (to force a new shell to start up and use the new PATH), and check all good with `bison --version`. You can check your PATH environment variable with `printenv PATH`. These are the locations the bash or zsh shell searches for commands.
+
+(Note, the Mac has an older version of Bison installed as standard, Bison 2.3. This appears to work fine in the nedit-ng build, so you could skip the above brew install of Bison 3.7 if you wish).
 
 Next install the Boost C++ library with `brew install boost`. Again there may be an addition to your PATH suggested.
 
@@ -71,10 +69,15 @@ Cmake was already installed as a full Gui aplication from https://cmake.org/  We
 This will put the tools in front of any older version that may already be on your PATH.  
 
 Install Homebrew as above. 
-Install Bison, Boost, Qt5 as above with the `brew` command. 
+Install Bison (optional), Boost, Qt5 as above with the `brew` command. 
 Build nedit-ng as above.
 
 _To do: Put the whole sequence as one "script" block._
 
 ***
+```
+06 Nov 2020:  Started this Wiki page, documenting a Catalina 10.5.7 install.
+08 Nov 2020:  Also installed nedit-ng on a more or less virgin Mac on Mojave 10.14.6 to check a more everyday install.
+10 Nov 2020:  Add note that Mac standard Bison 2.3 works fine.
+```
 
