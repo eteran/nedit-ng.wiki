@@ -21,21 +21,21 @@ To install Homebrew, use the command
 ```  
 You may need your system administrator password. This may take a few minutes to download and build.
 
-Type `brew` to be sure you have it, and can find it in your search PATH. For good measure type `brew update` to be sure it's up-to-date. 
+Type `brew` to be sure you have it, and can find it in your search PATH. For good measure type `brew update` to be sure it's up-to-date. My `brew --version` was 2.5.8.
 
-Next install cmake with `brew install cmake`.  Type `cmake` , `cmake --version` , `cmake --help` to check all is good.
+Next install cmake with `brew install cmake`.  Type `cmake` , `cmake --version` , to check all is good. My version was 3.19.0-rc2.
 
 Now install bison with `brew install bison`. The install may end with a suggested command to ensure that this bison (and not some older one you may already have) is found first in your search PATH. Example:
 ```
 echo 'export PATH="/usr/local/opt/bison/bin:$PATH"' >> /Users/myusername/.bash_profile
 ```
-Issue that command in the Terminal, start a new Terminal tab with Cmd-T (to force a new shell to start up and use the new PATH), and check all good with `bison --version`. You can check your PATH environment variable with `printenv PATH`. These are the locations the bash or zsh shell searches for commands.
+Issue that command in the Terminal, start a new Terminal tab with Cmd-T (to force a new shell to start up and use the new PATH), and check all good with `bison --version`. Mine was 3.7. You can check your PATH environment variable with `printenv PATH`. These are the locations the bash or zsh shell searches for commands.
 
-(Note, the Mac has an older version of Bison installed as standard, Bison 2.3. This appears to work fine in the nedit-ng build, so you could skip the above brew install of Bison 3.7 if you wish).
+(Note, the Mac has an older version of Bison installed as standard, Bison 2.3 from 2005. This appears to work fine in the nedit-ng build, so you could skip the above brew install of Bison 3.7 if you wish).
 
-Next install the Boost C++ library with `brew install boost`. Again there may be an addition to your PATH suggested.
+Next install the Boost C++ library with `brew install boost`. Again there may be an addition to your PATH suggested. `brew info boost` said 1.74.0.
 
-Next install the latest Qt5 library with `brew install qt5`. There may be an addition to PATH suggested.
+Next install the latest Qt5 library with `brew install qt5`. There may be an addition to PATH suggested. `brew info qt` said 5.15.1. 
 
 Now we have all the tools and libaries we need. Build and install nedit-ng with ..
 ```
@@ -75,9 +75,13 @@ Build nedit-ng as above.
 _To do: Put the whole sequence as one "script" block._
 
 ***
-```
-06 Nov 2020:  Started this Wiki page, documenting a Catalina 10.5.7 install.
-08 Nov 2020:  Also installed nedit-ng on a more or less virgin Mac on Mojave 10.14.6 to check a more everyday install.
-10 Nov 2020:  Add note that Mac standard Bison 2.3 works fine.
-```
+
+_06 Nov 2020:  Started this Wiki page, documenting a Catalina 10.5.7 install._
+
+_08 Nov 2020:  Also installed nedit-ng on a more or less virgin Mac on Mojave 10.14.6 to check a more everyday install._
+
+_10 Nov 2020:  Add note that Mac standard Bison 2.3 works fine._
+
+
+
 
