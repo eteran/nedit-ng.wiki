@@ -43,8 +43,8 @@ cd nedit-ng
 mkdir build
 cd build
 cmake ..
-make
-make install
+make               // There may be a number of "deprecated" and "cast" warnings, these are ok
+make install       // Optional. Copies the binaries to /usr/local/bin
 ```
 
 Copy the binaries `nedit-ng`, `nc-ng` , `nedit-import` to where you would like them, perhaps `$HOME/mybin`, or `/usr/local/bin`. Make sure that location is in your PATH.
