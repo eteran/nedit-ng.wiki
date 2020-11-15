@@ -39,7 +39,7 @@ Next install the latest Qt5 library with `brew install qt5`. There may be an add
 
 Now we have all the tools and libaries we need. Build and install nedit-ng with ..
 ```
-cd nedit-ng
+cd nedit-ng-master
 mkdir build
 cd build
 cmake ..
