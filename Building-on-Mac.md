@@ -72,15 +72,15 @@ Install Homebrew as above.
 Install Bison (optional), Boost, Qt5 as above with the `brew` command. 
 Build nedit-ng as above.
 
-_To do: Put the whole sequence as one "script" block._
+Note, as per Issue 174  ( https://github.com/eteran/nedit-ng/issues/174 ) if the build fails, you may need to set some env vars before you run cmake. This is based on Boost and QT5 having been installed by Homebew. Adjust the paths as needed.
+```
+export BOOST_ROOT=/usr/local/Cellar/boost/1.74.0/
+export Qt5_DIR=/usr/local/Cellar/qt/5.15.1
+```
 
-***
+_To do: Put the whole sequence as one "script" block, just for reference._
 
-_06 Nov 2020:  Started this Wiki page, documenting a Catalina 10.5.7 install._
 
-_08 Nov 2020:  Also installed nedit-ng on a more or less virgin Mac on Mojave 10.14.6 to check a more everyday install._
-
-_10 Nov 2020:  Add note that Mac standard Bison 2.3 works fine._
 
 
 
