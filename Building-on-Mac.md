@@ -11,7 +11,7 @@ Download `nedit-ng-master.zip` from the green button labelled "Code" at https://
 
 You will need the base set of Xcode command-line tools. To get these, in a Terminal shell type `xcode-select --install`
 
-A basic check that they have installed ok is: type `make` and `make --help`. (You will need 'make' later).
+A basic check that they have installed ok is .. `make` and `make --help`. (You will need `make` later).
 
 Next we install Homebrew. For background, see https://brew.sh/  and  https://osxdaily.com/2018/03/07/how-install-homebrew-mac-os/  This is a very reputable repository of all sorts of Mac/Linux tools.
 
@@ -19,7 +19,7 @@ To install Homebrew, use the command
 ```
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"
 ```  
-You may need your system administrator password. This may take a few minutes to download and build.
+You may need your system administrator password. This will take a few minutes to download and build.
 
 Type `brew` to be sure you have it, and can find it in your search PATH. For good measure type `brew update` to be sure it's up-to-date. My `brew --version` was 2.5.8.
 
@@ -29,7 +29,7 @@ Now install bison with `brew install bison`. The install may end with a suggeste
 ```
 echo 'export PATH="/usr/local/opt/bison/bin:$PATH"' >> /Users/myusername/.bash_profile
 ```
-Issue that command in the Terminal, start a new Terminal tab with Cmd-T (to force a new shell to start up and use the new PATH), and check all good with `bison --version`. Mine was 3.7. You can check your PATH environment variable with `printenv PATH`. These are the locations the bash or zsh shell searches for commands.
+Issue that command in the Terminal, start a new Terminal tab with Cmd-T (to force a new shell to start and use the new PATH), and check all good with `bison --version`. Mine was 3.7. You can check your PATH environment variable with `printenv PATH`. These are the locations the bash or zsh shell searches for commands.
 
 (Note, the Mac has an older version of Bison installed as standard, Bison 2.3 from 2005. This appears to work fine in the nedit-ng build, so you could skip the above brew install of Bison 3.7 if you wish).
 
@@ -72,7 +72,7 @@ Install Homebrew as above.
 Install Bison (optional), Boost, Qt5 as above with the `brew` command. 
 Build nedit-ng as above.
 
-Note, as per Issue 174  ( https://github.com/eteran/nedit-ng/issues/174 ) if the build fails, you may need to set some env vars before you run cmake. This is based on Boost and QT5 having been installed by Homebew. Adjust the paths as needed.
+Note, as per Issue 174  ( https://github.com/eteran/nedit-ng/issues/174 ) if the build fails, you may need to set some env vars before you run cmake. This is based on Boost and QT5 having been installed by Homebrew. Adjust the paths as needed.
 ```
 export BOOST_ROOT=/usr/local/Cellar/boost/1.74.0/
 export Qt5_DIR=/usr/local/Cellar/qt/5.15.1
