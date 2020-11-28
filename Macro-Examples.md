@@ -106,12 +106,19 @@ This macro selects code from the current cursor position to next matching if cla
     }
 
 ## add line number to selected lines
-This example is for hexadecimal numbered lines with space indentation, used d in place of X for decimal numbers.
+This example is for hexadecimal numbered lines with space indentation, use d in place of X for decimal numbers.
 Replacing first X with b and %${w}X with %0${w}X changes hex values to (zero-filled) binary values.
 
     command = "perl -e 'my @l = <STDIN>;$w=length sprintf \"%X\", $#l;map {printf \"%${w}X $_\", $i++} @l'"
     numbered = shell_command( command, get_selection() )
     replace_selection(numbered)
+
+A version with decimal numbering, and the numbers start from 1. Matches the native nedit-ng line numbers, useful at times.
+
+    command = "perl -e 'my @l = <STDIN>;$w=length sprintf \"%d\", $#l; $i=1; map {printf \"%${w}d $_\", $i++} @l'"
+    numbered = shell_command( command, get_selection() )
+    replace_selection(numbered)
+
 
 ## leave lines containing selection
 Use shell grep command to remove all lines which don't contain selected text.
