@@ -1,5 +1,6 @@
 # autoload.nm
 This file is automatically loaded from the `~/.config/nedit-ng` directory at startup (or `~/Library/Preferences/nedit-ng` for Mac) and it contains user-defined macro subroutines. These subroutines can be used in all macro commands.
+
 ## xterm_csh <command>
 Open xterm terminal and execute the first argument in a csh shell. If the first argument does not exist or is an empty string an interactive csh terminal window is started. Macro remains running until the xterm is closed.
 
@@ -39,6 +40,7 @@ Open xterm terminal and execute the first argument in a csh shell. If the first 
     }
 
 # Macro commands
+
 ## xterm_csh command execution
 Run selected single-line text with xterm_csh subroutine, or prompt for a command to be executed
 
@@ -285,6 +287,9 @@ Tabulators are considered as single characters, so alignment will most likely fa
     }
     replace_selection(newLines)
 
+## Some simple basic editing commands. 
+These are small things that are sometimes in other editors as standard.
+
 ## Transpose adjacent characters.
 This is standard in many editors, transposed characters are a common typo. Often mapped to Ctrl-T. (Goes a bit whacko transposing a literal tab character).
 
@@ -303,3 +308,69 @@ define transpose_char {
    }
 }
 ```
+
+## Delete a line
+This deletes the current line. If bound to a keystroke, it's an easy way to delete a succession of lines. If you overshoot, the Undo command (Meta Z) will bring them back one by one. Also, it doesn't affect the clipboard, convenient if you have new text waiting in the clipboard to replace the deleted line(s).
+```
+define delete_line {
+   beginning_of_line()
+   a=$cursor
+   end_of_line()
+   forward_character()
+   replace_range(a,$cursor,"")
+}
+```
+
+## Duplicate a line
+This duplicates the current line, leaving cursor in the new line. If bound to a keystroke, it's an easy way to duplicate one line, or create a block of duplicate lines. The duplicates can be undone with Undo.
+```
+define dup_line {
+   col=$column
+   beginning_of_line()
+   a=$cursor
+   end_of_line()
+   forward_character()
+   line=get_range(a,$cursor)
+   insert_string(line)
+   backward_character()
+   beginning_of_line()
+   for(j=0; j<col; j++)
+     forward_character()
+}
+```
+
+## Duplicate a line horizontally
+This creates a copy of the current line to the right of itself. 
+```
+define dup_line_horiz {
+   col=$column
+   beginning_of_line()
+   a=$cursor
+   end_of_line()
+   line=get_range(a,$cursor)
+   insert_string(" ")
+   insert_string(line)
+   beginning_of_line()
+   for(j=0; j<col; j++)    # leave cursor where it was, there are other choices
+     forward_character()  
+}
+```
+This is useful for situations where you want to use the names in a list ..
+```
+name1
+name2
+name3
+```
+twice ..
+```
+print("name1 = ", name1);
+print("name2 = ", name2);
+```
+or thrice .. (how many times do you get to say thrice eh ?)
+```
+print(name1, "stored as", name1 + "-new", "new value is", $name1-new);  # ignore the language details
+```
+
+## Slide a block of lines up or down
+This lets you select one or more lines and slide them up or down through the text. Surrounding lines flow around the block in the obvious way. I'm still writing this as an exercise in getting back into Nedit's macro language after a loooong time. Feel free to point to an existing implementation.
+
