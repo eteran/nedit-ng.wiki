@@ -291,7 +291,7 @@ Tabulators are considered as single characters, so alignment will most likely fa
 These are small things that are sometimes in other editors as standard.
 
 ## Transpose adjacent characters.
-This is standard in many editors, transposed characters are a common typo. Often mapped to Ctrl-T. (Goes a bit whacko transposing a literal tab character).
+Transposed characters are a common typo. Often mapped to Ctrl-T. (Goes a bit whacko transposing a literal tab character).
 
 ```   
 define transpose_char {
@@ -373,4 +373,28 @@ print(name1, "stored as", name1 + "-new", "new value is", $name1-new);  # ignore
 
 ## Slide a block of lines up or down
 This lets you select one or more lines and slide them up or down through the text. Surrounding lines flow around the block in the obvious way. I'm still writing this as an exercise in getting back into Nedit's macro language after a loooong time. Feel free to point to an existing implementation.
+
+
+***
+# Other Nedit macro repositories
+There are many old Nedit macro pages out there. They're slowly fading, you could make a case for duplicating them here, with acknowledgements. 
+Examples:
+
+
+[Randy Kramer's nedit macros](https://twiki.org/cgi-bin/view/Wikilearn/NeditMacros#Nedit_Macro_Pages)
+
+[The Special Astrophysical Observatory of the Russian Academy of Sciences (SAO RAS)](https://www.sao.ru/hq/sts/linux/doc/nedit/macro/orgmacro.html)
+
+[Frank Perbet's macros](http://www-evasion.imag.fr/Membres/Frank.Perbet/nedit/english_presentation.html)
+
+[nedit.gmxhome.de](http://nedit.gmxhome.de/macros.html)  This is currently not responding, but used to be good.
+
+You can find many more with Google.
+
+## Other sites
+
+[The old nedit.org](http://www.nedit.org)  This lapsed somehow, and has become a Finnish site about casinos and taxes.
+
+[The current home of X11/Motif nedit](https://sourceforge.net/projects/nedit/)
+
 
