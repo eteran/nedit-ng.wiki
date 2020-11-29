@@ -142,7 +142,7 @@ Macro can be changed to remove lines with selected text by adding -v to grep com
     }
 
 ## reverse selected characters order
-Use Perl to reverse order of the characters in a selection
+Use Perl to reverse order of the characters in a selection. (To avoid the text shifting down, don't select the end-of-line of the last line).
 
     if ( get_selection() == "" ) {
         dialog("Select text", "OK")
