@@ -284,3 +284,22 @@ Tabulators are considered as single characters, so alignment will most likely fa
       newLines = newLines itemArr[i] "\n"
     }
     replace_selection(newLines)
+
+## Transpose adjacent characters.
+This is standard in many editors, transposed characters are a common typo. Often mapped to Ctrl-T. (Goes a bit whacko transposing a literal tab character).
+
+```   
+define transpose_char {
+   if (search("^", $cursor, "regex") != $cursor) {
+     backward_character()
+     c = get_character($cursor)
+     delete_next_character()
+     forward_character()
+     insert_string(c)
+     backward_character()
+   }
+     else
+       beep()
+   }
+}
+```
