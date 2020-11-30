@@ -393,8 +393,12 @@ You can find many more with Google.
 
 ## Other sites
 
-[The old nedit.org](http://www.nedit.org)  This lapsed somehow, and has become a Finnish site about casinos and taxes.
+[The old nedit.org](http://www.nedit.org)  This lapsed somehow, and has become a Finnish site about online casinos and taxes. However ..
 
-[The current home of X11/Motif nedit](https://sourceforge.net/projects/nedit/)
+[The WayBack Machine still has it](https://web.archive.org/web/20120715000000*/nedit.org)
+
+[Latest valid archive seems to be 28 Mar 2012](https://web.archive.org/web/20120328185846/http://www.nedit.org/)  I didn't see any macros here, maybe an earlier archive would be better
+
+[The current home of X11/Motif nedit on SourceForge](https://sourceforge.net/projects/nedit/)
 
 
