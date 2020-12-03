@@ -418,6 +418,61 @@ define shift_selection_down {
 	select($cursor, endsel)  # re-select the same block, for further shifting
 }
 ```
+## Show internal vars
+Here's a bit of fun - show the built-in variables. Educational, slightly. This was on Mac.
+```define show_internal_vars {
+
+   insert_string("$1,$2,$3 etc              "  "not working in mac nedit-ng" "\n")
+   insert_string("$args[1],$args[2], etc    "  "not working in mac nedit-ng" "\n")
+   insert_string("$active_pane              "  $active_pane              "\n")
+   insert_string("$auto_indent              "  $auto_indent              "\n")
+   insert_string("$calltip_ID               "  $calltip_ID               "\n")           
+   insert_string("$cursor                   "  $cursor                   "\n")       
+   insert_string("$column                   "  $column                   "\n")       
+   insert_string("$display_width            "  $display_width            "\n")              
+   insert_string("$em_tab_dist              "  $em_tab_dist              "\n")            
+   insert_string("$empty_array              "  "[] (faked, $empty_array stringify fails)\n")            
+   insert_string("$file_format              "  $file_format              "\n")            
+   insert_string("$file_name                "  $file_name                "\n")          
+   insert_string("$file_path                "  $file_path                "\n")          
+   insert_string("$font_name                "  $font_name                "\n")          
+   insert_string("Note, next 3 vars deprecated, always same as main font in nedit-ng \n")          
+   insert_string("$font_name_bold           "  $font_name_bold           "\n")               
+   insert_string("$font_name_bold_italic    "  $font_name_bold_italic    "\n")                      
+   insert_string("$font_name_italic         "  $font_name_italic         "\n")                 
+   insert_string("$highlight_syntax         "  $highlight_syntax         "\n")                 
+   insert_string("$incremental_backup       "  $incremental_backup       "\n")                   
+   insert_string("$incremental_search_line  "  $incremental_search_line  "\n")                        
+   insert_string("$language_mode            "  $language_mode            "\n")              
+   insert_string("$line                     "  $line                     "\n")     
+   insert_string("$locked                   "  $locked                   "\n")       
+   insert_string("$make_backup_copy         "  $make_backup_copy         "\n")                 
+   insert_string("$max_font_width           "  $max_font_width           "\n")               
+   insert_string("$min_font_width           "  $min_font_width           "\n")               
+   insert_string("$modified                 "  $modified                 "\n")         
+   insert_string("$n_display_lines          "  $n_display_lines          "\n")                
+   insert_string("$n_panes                  "  $n_panes                  "\n")        
+   insert_string("$overtype_mode            "  $overtype_mode            "\n")              
+   insert_string("$read_only                "  $read_only                "\n")          
+   insert_string("$selection_start          "  $selection_start          "\n")                
+   insert_string("$selection_end            "  $selection_end            "\n")              
+   insert_string("$selection_left           "  $selection_left           "\n")               
+   insert_string("$selection_right          "  $selection_right          "\n")                
+   insert_string("$server_name              "  $server_name              "\n")            
+   insert_string("$show_line_numbers        "  $show_line_numbers        "\n")                  
+   insert_string("$show_matching            "  $show_matching            "\n")              
+   insert_string("$match_syntax_based       "  $match_syntax_based       "\n")                   
+   insert_string("$statistics_line          "  $statistics_line          "\n")                
+   insert_string("$sub_sep                  "  $sub_sep                  "\n")        
+   insert_string("$tab_dist                 "  $tab_dist                 "\n")         
+   insert_string("$text_length              "  $text_length              "\n")            
+   insert_string("$top_line                 "  $top_line                 "\n")         
+   insert_string("$use_tabs                 "  $use_tabs                 "\n")         
+   insert_string("$VERSION                  "  $VERSION                  "\n")         
+   insert_string("$wrap_margin              "  $wrap_margin              "\n")            
+   insert_string("$wrap_text                "  $wrap_text                "\n")             
+}
+```
 
 ***
 # Other Nedit macro repositories
@@ -433,7 +488,7 @@ Examples:
 
 [nedit.gmxhome.de](http://nedit.gmxhome.de/macros.html)  This is currently not responding, but used to be good.
 
-You can find many more with Google.
+You can find more with Google.
 
 ## Other sites
 
