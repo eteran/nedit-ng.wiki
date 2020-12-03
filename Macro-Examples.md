@@ -287,7 +287,7 @@ Tabulators are considered as single characters, so alignment will most likely fa
     }
     replace_selection(newLines)
 
-## Some simple basic editing commands. 
+## Some simple extra editing commands. 
 These are small things that are sometimes in other editors as standard.
 
 ## Transpose adjacent characters.
@@ -370,10 +370,54 @@ or thrice .. (how many times do you get to say thrice eh ?)
 ```
 print(name1, "stored as", name1 + "-new", "new value is", $name1-new);  # ignore the language details
 ```
+You could also use copy/paste of a rectangular selection in some cases, or the Unix `paste` command.
 
 ## Slide a block of lines up or down
-This lets you select one or more lines and slide them up or down through the text. Surrounding lines flow around the block in the obvious way. I'm still writing this as an exercise in getting back into Nedit's macro language after a loooong time. Feel free to point to an existing implementation.
-
+Select one or more lines and slide them up or down through the text. Surrounding lines flow around the block. A common task in editing code.
+```
+define shift_selection_up {
+        
+	if(get_selection() == "") {
+	  beep()
+	  return
+	}
+	
+	s = get_selection()
+	cut_clipboard()
+        s2 = replace_in_string(s, "(?n[^\n])", "", "regex")  # delete all chars except newline.
+	lines = length(s2)                                   # count the newlines, this seems clunky, 
+	# t_print("number of lines: " lines "\n")            # but I can't see a $lines_in_selection or lines_in_selection()
+	process_up()
+	beginning_of_line()
+	paste_clipboard()
+	
+	endsel = $cursor
+	for(j=0; j<lines; j++)
+	  process_up()
+	select($cursor, endsel)  # re-select the same block, for further shifting
+}
+ 
+define shift_selection_down {
+        	
+	if(get_selection() == "") {
+	  beep()
+	  return
+	}
+	
+	s = get_selection()
+	cut_clipboard()
+        s2 = replace_in_string(s, "(?n[^\n])", "", "regex")
+	lines = length(s2)
+	process_down()
+	beginning_of_line()
+	paste_clipboard()
+	
+	endsel = $cursor
+	for(j=0; j<lines; j++)
+	  process_up()
+	select($cursor, endsel)  # re-select the same block, for further shifting
+}
+```
 
 ***
 # Other Nedit macro repositories
