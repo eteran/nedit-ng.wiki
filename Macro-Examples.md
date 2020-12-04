@@ -423,8 +423,6 @@ Here's a bit of fun - show the built-in variables. Educational, slightly. This w
 ```
 define show_internal_vars {
 
-   insert_string("$1,$2,$3 etc              "  "not working in mac nedit-ng" "\n")
-   insert_string("$args[1],$args[2], etc    "  "not working in mac nedit-ng" "\n")
    insert_string("$active_pane              "  $active_pane              "\n")
    insert_string("$auto_indent              "  $auto_indent              "\n")
    insert_string("$calltip_ID               "  $calltip_ID               "\n")           
