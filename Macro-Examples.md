@@ -420,7 +420,8 @@ define shift_selection_down {
 ```
 ## Show internal vars
 Here's a bit of fun - show the built-in variables. Educational, slightly. This was on Mac.
-```define show_internal_vars {
+```
+define show_internal_vars {
 
    insert_string("$1,$2,$3 etc              "  "not working in mac nedit-ng" "\n")
    insert_string("$args[1],$args[2], etc    "  "not working in mac nedit-ng" "\n")
