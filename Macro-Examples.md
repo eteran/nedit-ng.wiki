@@ -487,7 +487,9 @@ Examples:
 
 [Frank Perbet's macros](http://www-evasion.imag.fr/Membres/Frank.Perbet/nedit/english_presentation.html)
 
-[nedit.gmxhome.de](http://nedit.gmxhome.de/macros.html)  This is currently not responding, but used to be good.
+[nedit.gmxhome.de](http://nedit.gmxhome.de/macros.html)  This is currently not responding, but ..
+
+[The WayBack Machine still has nedit.gmxhome.de](https://web.archive.org/web/20160114054026/http://nedit.gmxhome.de/haupt.html)
 
 You can find more with Google.
 
@@ -495,7 +497,7 @@ You can find more with Google.
 
 [The old nedit.org](http://www.nedit.org)  This lapsed somehow, and has become a Finnish site about online casinos and taxes. However ..
 
-[The WayBack Machine still has it](https://web.archive.org/web/20120715000000*/nedit.org)
+[The WayBack Machine still has nedit.org](https://web.archive.org/web/20120715000000*/nedit.org)
 
 [Latest valid archive seems to be 28 Mar 2012](https://web.archive.org/web/20120328185846/http://www.nedit.org/)  I didn't see any macros here, maybe an earlier archive would be better
 
