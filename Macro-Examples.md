@@ -421,7 +421,14 @@ define shift_selection_down {
 ## Show internal vars
 Here's a bit of fun - show the built-in variables. Educational, slightly. This was on Mac.
 ```
+define show_args {
+   insert_string("Some function args using $1 style:       " $1 ", " $2 ", " $3                   "\n")
+   insert_string("Some function args using $args[1] style: " $args[1] ", " $args[2] ", " $args[3] "\n")
+}
+
 define show_internal_vars {
+
+   show_args(1, "string2", 333)
 
    insert_string("$active_pane              "  $active_pane              "\n")
    insert_string("$auto_indent              "  $auto_indent              "\n")
@@ -457,7 +464,7 @@ define show_internal_vars {
    insert_string("$selection_end            "  $selection_end            "\n")              
    insert_string("$selection_left           "  $selection_left           "\n")               
    insert_string("$selection_right          "  $selection_right          "\n")                
-   insert_string("$server_name              "  $server_name              "\n")            
+   insert_string("$server_name              "  $server_name              "\n")   # always seems empty           
    insert_string("$show_line_numbers        "  $show_line_numbers        "\n")                  
    insert_string("$show_matching            "  $show_matching            "\n")              
    insert_string("$match_syntax_based       "  $match_syntax_based       "\n")                   
