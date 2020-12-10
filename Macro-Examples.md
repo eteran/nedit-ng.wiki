@@ -421,6 +421,25 @@ define shift_selection_down {
 	select($cursor, endsel)  # re-select the same block, for further shifting
 }
 ```
+
+## Show number of lines in a file
+Nedit by default doesn't show the number of lines in a file, maybe because it's expensive to keep updating it, esp. in a very large file. This macro shows the number of lines in a popup dialog.
+```
+define show_num_lines_in_file {
+   orig_pos = $cursor
+   orig_line_num = $line
+   top_line_in_pane = $top_line
+   end_of_file()
+   total_lines = $line
+   set_cursor_pos(orig_pos)    # restore cursor pos
+   scroll_dist = $line - top_line_in_pane
+   scroll_up(scroll_dist)      # adjust pane scroll position
+   dialog("Lines = " total_lines, "Ok")
+   # debug  
+   # dialog("Lines = " total_lines   " (line " orig_line_num ", top pane line " top_line_in_pane ", scroll dist " scroll_dist, "Ok") 
+}
+```
+
 ## Show internal vars
 Here's a bit of fun - show the built-in variables. Educational, slightly. This was on Mac.
 ```
