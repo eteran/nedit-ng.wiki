@@ -1,6 +1,11 @@
 # autoload.nm
 This file is automatically loaded from the `~/.config/nedit-ng` directory at startup (or `~/Library/Preferences/nedit-ng` for Mac) and it contains user-defined macro subroutines. These subroutines can be used in all macro commands.
 
+## Macro tips
+Some text files may contain physical Tab characters. To be sure to find both spaces and tabs when searching for whitespace, use a regex like `[ \\t]*` The double `\\` is used to achieve a single \ . Or use the whitespace escape, `\s`. More detail at [Nedit-ng meta characters](https://eteran.github.io/nedit-ng/2020.1/17/)
+
+# Macro examples
+
 ## xterm_csh <command>
 Open xterm terminal and execute the first argument in a csh shell. If the first argument does not exist or is an empty string an interactive csh terminal window is started. Macro remains running until the xterm is closed.
 
@@ -38,8 +43,6 @@ Open xterm terminal and execute the first argument in a csh shell. If the first 
             shell_command(term title geometry execute "'" command wait "'" , "")
         }
     }
-
-# Macro commands
 
 ## xterm_csh command execution
 Run selected single-line text with xterm_csh subroutine, or prompt for a command to be executed
