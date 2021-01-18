@@ -3,6 +3,8 @@ Part 1 of this page documents the build and install of nedit-ng on a fairly unmo
 
 Part 2 documents the same on a MacOS Catalina 10.15.7, which already has Xcode installed and multitudes of software and tools. All done in November 2020. 
 
+Part 3 documents the same on MacOS Big Sur 11.1, in January 2021.
+
 ***
 
 ### Mojave 10.14.6
@@ -11,7 +13,7 @@ Download `nedit-ng-master.zip` from the green button labelled "Code" at https://
 
 You will need the base set of Xcode command-line tools. To get these, in a Terminal shell type `xcode-select --install`
 
-A basic check that they have installed ok is .. `make` and `make --help`. (You will need `make` later).
+A basic check that they have installed ok is: `make` and `make --help`. (You will need `make` later).
 
 Next we install Homebrew. For background, see https://brew.sh/  and  https://osxdaily.com/2018/03/07/how-install-homebrew-mac-os/  This is a very reputable repository of all sorts of Mac/Linux tools.
 
@@ -52,12 +54,11 @@ Copy the binaries `nedit-ng`, `nc-ng` , `nedit-import` to where you would like t
 
 *  Import your old nedit settings and macros with `nedit-import nedit.rc`
 *  Set preferred font and size from the Nedit-ng Preferences menu.
-*  Set preferred colour schemes in `themes.xml`, found in `~/Library/Preferences/nedit-ng`
+*  Set preferred colour schemes from the Nedit-ng Preferences menu.
 
 All done !
 
 ***
-
 ### Catalina 10.15.7
 
 The Catalina Mac had Xcode 12.1 already installed (latest for Catalina), and also the Xcode Command-Line tools. 
@@ -77,6 +78,11 @@ Note, as per Issue 174  ( https://github.com/eteran/nedit-ng/issues/174 ) if the
 export BOOST_ROOT=/usr/local/Cellar/boost/1.74.0/
 export Qt5_DIR=/usr/local/Cellar/qt/5.15.1
 ```
+
+***
+### Big Sur 11.1
+
+The process is the same as Catalina above.
 
 _To do: Put the whole sequence as one "script" block, just for reference._
 
