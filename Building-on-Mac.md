@@ -1,23 +1,23 @@
 
-Part 1 of this page documents the build and install of nedit-ng on a fairly unmodified non-developer's Macbook, running Mojave 10.14.6
+Part 1 documents the build and install of nedit-ng on a fairly unmodified non-developer's Macbook, running Mojave 10.14.6. Nov 2020.
 
-Part 2 documents the same on a MacOS Catalina 10.15.7, which already has Xcode installed and multitudes of software and tools. All done in November 2020. 
+Part 2 documents the same on a MacOS Catalina 10.15.7, which already has Xcode installed and multitudes of software and tools. Also Nov 2020. 
 
-Part 3 documents the same on MacOS Big Sur 11.1, in January 2021.
+Part 3 documents the same on the Catalina Mac upgraded to MacOS Big Sur 11.1, in Jan 2021. Also Big Sur 11.2, Feb 2021.
 
 ***
 
 ### Mojave 10.14.6
 
-Download `nedit-ng-master.zip` from the green button labelled "Code" at https://github.com/eteran/nedit-ng. Unzip into any convenient location.
+Download `nedit-ng-master.zip` from the green button labelled "Code" at https://github.com/eteran/nedit-ng. Unzip into any convenient location. This creates `nedit-ng-master`.
 
 You will need the base set of Xcode command-line tools. To get these, in a Terminal shell type `xcode-select --install`
 
-A basic check that they have installed ok is: `make` and `make --help`. (You will need `make` later).
+A basic check that they have installed ok is: `make` and `make --help`.
 
 Next we install Homebrew. For background, see https://brew.sh/  and  https://osxdaily.com/2018/03/07/how-install-homebrew-mac-os/  This is a very reputable repository of all sorts of Mac/Linux tools.
 
-To install Homebrew, use the command 
+To install Homebrew, use: 
 ```
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"
 ```  
@@ -39,7 +39,7 @@ Next install the Boost C++ library with `brew install boost`. Again there may be
 
 Next install the latest Qt5 library with `brew install qt5`. There may be an addition to PATH suggested. `brew info qt` said 5.15.1. 
 
-Now we have all the tools and libaries we need. Build and install nedit-ng with ..
+Now we have all the tools and libaries. Build and install nedit-ng with ..
 ```
 cd nedit-ng-master
 mkdir build
@@ -80,12 +80,21 @@ export Qt5_DIR=/usr/local/Cellar/qt/5.15.1
 ```
 
 ***
-### Big Sur 11.1
+### Big Sur 11.1 and 11.2
 
-The process is the same as Catalina above.
+The process is the same as Catalina above. Versions of tools/libs now (at 11.2):
+```
+brew   2.7.5
+cmake  3.19.0-rc2
+bison  3.7.3
+boost  1.75.0
+Qt     5.15.1
 
-_To do: Put the whole sequence as one "script" block, just for reference._
+XCode  12.4
+```
 
+_To do: Put the whole sequence as one list, just for reference._
+_Also update the tools and libs a bit more thoroughly, check again all good._
 
 
 
