@@ -86,15 +86,14 @@ The process is the same as Catalina above. Versions of tools/libs now (at 11.2):
 ```
 brew   2.7.5
 cmake  3.19.0-rc2
-bison  3.7.3
+bison  3.7.4
 boost  1.75.0
-Qt     5.15.1
+Qt     5.15.2
 
 XCode  12.4
 ```
 
-_To do: Put the whole sequence as one list, just for reference._
-_Also update the tools and libs a bit more thoroughly, check again all good._
+_To do: Put the whole sequence as one list, just for reference. But don't recommend wildly running it in one blast !_
 
 
 
