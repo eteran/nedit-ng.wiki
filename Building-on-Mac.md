@@ -1,13 +1,8 @@
-
-Part 1 documents the build and install of nedit-ng on a fairly unmodified non-developer's Macbook, running Mojave 10.14.6. Nov 2020.
-
-Part 2 documents the same on a MacOS Catalina 10.15.7, which already has Xcode installed and multitudes of software and tools. Also Nov 2020. 
-
-Part 3 documents the same on the Catalina Mac upgraded to MacOS Big Sur 11.1, in Jan 2021. Also Big Sur 11.2, Feb 2021.
-
-***
-
+The build and install is described in considerable detail, just in case it assists someone.
+ 
 ### Mojave 10.14.6
+
+A fairly unmodified non-developer's Macbook Air, running Mojave 10.14.6, Nov 2020.
 
 Download `nedit-ng-master.zip` from the green button labelled "Code" at https://github.com/eteran/nedit-ng. Unzip into any convenient location. This creates `nedit-ng-master`.
 
@@ -61,7 +56,9 @@ All done !
 ***
 ### Catalina 10.15.7
 
-The Catalina Mac had Xcode 12.1 already installed (latest for Catalina), and also the Xcode Command-Line tools. 
+Macbook Pro with MacOS Catalina 10.15.7, Xcode already installed and multitudes of software and tools. Nov 2020.
+
+Xcode Command-Line tools were already installed.
 
 Download the nedit-ng source as above, and unzip.
 
@@ -80,17 +77,19 @@ export Qt5_DIR=/usr/local/Cellar/qt/5.15.1
 ```
 
 ***
-### Big Sur 11.1 and 11.2
+### Big Sur 11.1, 11.2, 11.3.1
 
-The process is the same as Catalina above. Versions of tools/libs now (at 11.2):
+The same Catalina Macbook Pro upgraded to MacOS Big Sur 11.1, in Jan 2021. Then Big Sur 11.2, Feb 2021. Then Big Sur 11.3.1, May 2021.
+
+The process is the same as Catalina above. Versions of tools/libs (at MacOS 11.3.1):
 ```
-brew   2.7.5
-cmake  3.19.0-rc2
-bison  3.7.4
-boost  1.75.0
-Qt     5.15.2
+brew   2.7.5                   ( brew --version  )
+cmake  3.19.0-rc2              ( cmake --version )
+bison  3.7.4                   ( bison --version )
+boost  1.75.0                  ( brew info boost )
+Qt     5.15.2                  ( brew info Qt5   )
 
-XCode  12.4
+XCode  12.5                    ( system_profiler SPDeveloperToolsDataType )
 ```
 
 _To do: Put the whole sequence as one list, just for reference. But don't recommend wildly running it in one blast !_
