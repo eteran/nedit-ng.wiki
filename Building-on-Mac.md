@@ -1,4 +1,4 @@
-The build and install is described in considerable detail, just in case it assists someone.
+The build and install is described in detail, in case it assists someone.
  
 ### Mojave 10.14.6
 
@@ -77,19 +77,21 @@ export Qt5_DIR=/usr/local/Cellar/qt/5.15.1
 ```
 
 ***
-### Big Sur 11.1, 11.2, 11.3.1
+### Big Sur 11.1, 11.2, 11.3.1, 11.5
 
-The same Catalina Macbook Pro upgraded to MacOS Big Sur 11.1, in Jan 2021. Then Big Sur 11.2, Feb 2021. Then Big Sur 11.3.1, May 2021.
+The same Macbook Pro upgraded to MacOS Big Sur 11.1, 11.2, 11.3.1, 11.5
 
-The process is the same as Catalina above. Versions of tools/libs (at MacOS 11.3.1):
+11.5 build, 23 July 21.
+
+The process is the same as Catalina above. Versions of tools/libs (at MacOS 11.5):
 ```
-brew   2.7.5                   ( brew --version  )
+brew   3.2.3                   ( brew --version  )
 cmake  3.19.0-rc2              ( cmake --version )
-bison  3.7.4                   ( bison --version )
-boost  1.75.0                  ( brew info boost )
+bison  3.7.6                   ( bison --version )
+boost  1.76.0                  ( brew info boost )
 Qt     5.15.2                  ( brew info Qt5   )
 
-XCode  12.5                    ( system_profiler SPDeveloperToolsDataType )
+XCode  12.5.1                  ( system_profiler SPDeveloperToolsDataType )
 ```
 
 _To do: Put the whole sequence as one list, just for reference. But don't recommend wildly running it in one blast !_
