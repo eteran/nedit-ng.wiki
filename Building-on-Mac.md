@@ -28,7 +28,7 @@ echo 'export PATH="/usr/local/opt/bison/bin:$PATH"' >> /Users/myusername/.bash_p
 ```
 Issue that command in the Terminal, start a new Terminal tab with Cmd-T (to force a new shell to start and use the new PATH), and check all good with `bison --version`. Mine was 3.7. You can check your PATH environment variable with `printenv PATH`. These are the locations the bash or zsh shell searches for commands.
 
-(Note, the Mac has an older version of Bison installed as standard, Bison 2.3 from 2005. This appears to work fine in the nedit-ng build, so you could skip the above brew install of Bison 3.7 if you wish).
+(Note, Mac OS has an older version of Bison installed as standard, Bison 2.3 from 2005. This used to work for building nedit-ng but doesn't any longer, you will need to install a newer version).
 
 Next install the Boost C++ library with `brew install boost`. Again there may be an addition to your PATH suggested. `brew info boost` said 1.74.0.
 
@@ -96,7 +96,48 @@ XCode  12.5.1                  ( system_profiler SPDeveloperToolsDataType )
 
 _To do: Put the whole sequence as one list, just for reference. But don't recommend wildly running it in one blast !_
 
+----
 
+The Makefile below can be used instead of having to set the above environment variables or edit your PATH to build, although suitable versions of the same software packages (cmake, bison, boost and Qt5) must be installed as described above. Copy the text below into a file named `Makefile` in the top of the nedit-ng source tree, making sure that you use real tab characters to indent the lines below the `# Build Rules` comment. Adjust the `PREFIX` variable as desired, the setting given below will install into `/usr/local/bin`. Then run `make` to build and/or `make install` to install the results.
 
+```makefile
+# Build configuration
 
+# Install location
+PREFIX = /usr/local
 
+# Dependencies, from Homebrew:
+ENVS += BOOST_ROOT=/usr/local/opt/boost
+ENVS += Qt5_DIR=/usr/local/opt/qt@5
+export PATH := /usr/local/opt/bison/bin:$(PATH)
+CMAKE = /usr/local/bin/cmake
+
+# Build path
+BUILD = Build
+
+CMAKE_TARGETS = all install
+CMAKE_OPTIONS += -DCMAKE_INSTALL_PREFIX=$(PREFIX)
+
+default: all
+
+# Build Rules
+$(BUILD):
+	mkdir $@
+
+$(BUILD)/Makefile: $(BUILD)
+	cd $(BUILD) && \
+	    export $(ENVS) && \
+	    $(CMAKE) $(CMAKE_OPTIONS) ..
+
+$(CMAKE_TARGETS): %: $(BUILD)/Makefile
+	$(MAKE) -C $(BUILD) -j3 $@
+
+clean:
+	test -f $(BUILD)/Makefile && \
+	    $(MAKE) -C $(BUILD) $@
+
+distclean:
+	rm -rf $(BUILD)
+
+.PHONY: $(CMAKE_TARGETS) clean distclean
+```
