@@ -98,6 +98,8 @@ _To do: Put the whole sequence as one list, just for reference. But don't recomm
 
 ----
 
+### Makefile
+
 The Makefile below can be used instead of having to set the above environment variables or edit your PATH to build, although suitable versions of the same software packages (cmake, bison, boost and Qt5) must be installed as described above. Copy the text below into a file named `Makefile` in the top of the nedit-ng source tree, making sure that you use real tab characters to indent the lines below the `# Build Rules` comment. Adjust the `PREFIX` variable as desired, the setting given below will install into `/usr/local/bin`. Then run `make` to build and/or `make install` to install the results.
 
 ```makefile
@@ -124,7 +126,7 @@ default: all
 $(BUILD):
 	mkdir $@
 
-$(BUILD)/Makefile: $(BUILD)
+$(BUILD)/Makefile: | $(BUILD)
 	cd $(BUILD) && \
 	    export $(ENVS) && \
 	    $(CMAKE) $(CMAKE_OPTIONS) ..
