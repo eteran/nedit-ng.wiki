@@ -137,6 +137,9 @@ CMAKE_TARGETS = all install
 
 CMAKE_OPTIONS += -DCMAKE_INSTALL_PREFIX=$(PREFIX)
 
+
+# Build Rules
+
 default: all
 
 # NB: $(BUILD) is a real directory
