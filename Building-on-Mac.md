@@ -163,3 +163,18 @@ distclean:
 
 .PHONY: $(CMAKE_TARGETS) clean distclean
 ```
+***
+
+### Monterey 12.4 on an Apple M1 CPU
+
+Minor update, 12 Jul 2022
+
+Versions:
+ * cmake version 3.23.2
+ * bison (GNU Bison) 3.8.2
+ * boost: 1.79.0
+ * qt@5: 5.15.5
+ * Xcode: 13.4.1
+ * MacOS: Monterey 12.4
+
+Built fine. Note the -j8 in the Makefile above allows 8 threads which gave approx 5x speedup on build. 
