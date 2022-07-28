@@ -165,9 +165,9 @@ distclean:
 ```
 ***
 
-### Monterey 12.4 on an Apple M1 CPU
+### Monterey 12.4, 12.5 on Apple M1 CPU
 
-Minor update, 12 Jul 2022
+12 Jul 2022: Monterey 12.4
 
 Versions:
  * cmake version 3.23.2
@@ -178,3 +178,5 @@ Versions:
  * MacOS: Monterey 12.4
 
 Built fine. Note the -j8 in the Makefile above allows 8 threads which gave approx 5x speedup on build. 
+
+28 Jul 2022: Monterey 12.5, other versions as for 12.4. All built and ran fine.
