@@ -179,4 +179,4 @@ Versions:
 
 Built fine. Note the -j8 in the Makefile above allows 8 threads which gives approx 5x speedup on build. 
 
-28 Jul 2022: Monterey 12.5, other versions as for 12.4. All fine. Note, if you have trouble with Qt files not found at runtime, check if you have installed qt6 in front of qt5. `brew install qt` will install qt6. You can `brew uninstall qt6` or adjust some PATH vars to put `/usr/local/opt/qt@5/bin` in the front of the path list. 
+28 Jul 2022: Monterey 12.5, other versions as for 12.4. All fine. Note, if you have trouble with Qt files not found at runtime, check if you have installed qt6 in front of qt5. `brew install qt` will install qt6. Use `brew install qt5` to get qt5. You can `brew uninstall qt6` or adjust some PATH vars to put `/usr/local/opt/qt@5/bin` in the front of the path list. 
