@@ -164,7 +164,6 @@ distclean:
 .PHONY: $(CMAKE_TARGETS) clean distclean
 ```
 ***
-
 ### Monterey 12.4, 12.5 on Apple M1 CPU
 
 12 Jul 2022: Monterey 12.4
@@ -179,4 +178,38 @@ Versions:
 
 Built fine. Note the -j8 in the Makefile above allows 8 threads which gives approx 5x speedup on build. 
 
-28 Jul 2022: Monterey 12.5, other versions as for 12.4. All fine. Note, if you have trouble with Qt files not found at runtime, check if you have installed qt6 in front of qt5. `brew install qt` will install qt6. Use `brew install qt5` to get qt5. You can `brew uninstall qt6` or adjust some PATH vars to put `/usr/local/opt/qt@5/bin` in the front of the path list. 
+28 Jul 2022: Monterey 12.5, other versions as for 12.4. All fine. Note, if you have trouble with Qt files not found at runtime, check if you have installed qt6 in front of qt5. `brew install qt` will install qt6. Use `brew install qt5` to get qt5. You can `brew uninstall qt6` or adjust some PATH vars to put `/usr/local/opt/qt@5/bin` in the front of the path list.
+
+Note, the brew packages were all Intel versions, installed in /usr/local. The final nedit-ng is Intel. So Rosetta 2 works well here. https://en.wikipedia.org/wiki/Rosetta_(software)#Rosetta_2
+
+`file nedit-ng: Mach-O 64-bit executable x86_64`
+
+***
+### Monterey 12.5.1 on Apple M2 CPU
+
+Aug 2022: Lucky enough to acquire an M2 Macbook Air straight at launch (well, due to previous MBA being stolen on a trip). So this arrives as a vanilla 12.5 system.
+
+ * Installed brew as per https://brew.sh/ . . . . . . This installed into /opt/homebrew
+ * `brew install cmake`
+ * `brew install bison`
+ * `brew install boost`
+ * `brew install qt5`
+ * Add `export PATH="/opt/homebrew/opt/bison/bin:$PATH"` to .bash_profile as per suggestion at end of bison install
+ * Add `export PATH="/opt/homebrew/opt/qt@5/bin:$PATH"` to .bash_profile as per suggestion at end of qt install
+ * xcode-select --install . . . . . Get the commandline developer tools, ie. compiler etc.
+
+All these installed into /opt/homebrew. The brew packages are all arm64. The make of nedit-ng worked fine as per methods above. Final binary is fully arm64.
+
+`file nedit-ng: Mach-On 64-bit executable arm64`
+
+Versions: cmake 3.24.1, bison 3.8.2, boost 1.79.0, qt5 5.15.5, xcode-select 2395 (13.4)
+
+Note if you try to copy over Intel/x86_64 nedit-ng binaries from another Apple Silicon m/c, built with some x86_64 tools and libs, and think that Rosetta will save you, you could waste hours adjusting PATH to libraries etc. I recommend to just build nedit from scratch in situ, as above. Maybe that's obvious.
+ 
+Useful info:
+ * https://earthly.dev/blog/homebrew-on-m1/
+ * https://github.com/orgs/Homebrew/discussions/545  and search for other related discussions
+ * https://docs.brew.sh/FAQ#why-is-the-default-installation-prefix-opthomebrew-on-apple-silicon and other topics on this FAQ page
+ * https://stackoverflow.com/questions/72560281/mac-m1-12-4-with-brew-arm-and-x86-versions-installed-how-do-i-uninstall-the-x86
+
+
