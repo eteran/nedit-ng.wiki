@@ -1,40 +1,38 @@
 Several builds are described below in detail, in case they assist someone.
 
-Once nedit-ng is installed, you will want to change Apple's `⌘H` key-binding to be able to use "Find Selection" in Nedit-ng, otherwise your window disappears every time you try to do a search! In System Preferences go to Keyboard, Shortcuts, App Shortcuts and add an All Applications shortcut for `Hide nedit-ng`. I set it to Shift+Option+Command+H `⌥⇧⌘H` but I never normally use these OS "Hide " keystrokes anyway so almost anything obscure would work for me.
+Once nedit-ng is installed, you will want to change Apple's `⌘H` key-binding to be able to use "Find Selection" in Nedit-ng, otherwise your window disappears every time you try to do a search! In System Preferences go to Keyboard, Shortcuts, App Shortcuts and add an All Applications shortcut for `Hide nedit-ng`. I set it to Shift+Option+Command+H `⌥⇧⌘H` but I never normally use these OS "Hide " keystrokes anyway so almost anything obscure would work for me. (Note, the exact phrase `Hide nedit-ng` is replacing a system-wide `Hide` binding of `⌘H` with a specific binding for nedit-ng .. which you may then choose not to use). 
 
 ### Mojave 10.14.6
 
-A fairly unmodified non-developer's Macbook Air, running Mojave 10.14.6, Nov 2020.
+A fairly vanilla Macbook Air, running Mojave 10.14.6, Nov 2020.
 
-Download `nedit-ng-master.zip` from the green button labelled "Code" at https://github.com/eteran/nedit-ng. Unzip into any convenient location. This creates `nedit-ng-master`.
+Download `nedit-ng-master.zip` from the green button labelled "Code" at https://github.com/eteran/nedit-ng. Unzip into a convenient location. This creates `nedit-ng-master`.
 
-You will need the base set of Xcode command-line tools. To get these, in a Terminal shell type `xcode-select --install`
+You will need the base set of Xcode command-line tools. In a Terminal shell type `xcode-select --install`
 
-A basic check that they have installed ok is: `make` and `make --help`.
+A basic check that they have installed ok is: `make` or `make --version`.
 
-Next we install Homebrew. For background, see https://brew.sh/  and  https://osxdaily.com/2018/03/07/how-install-homebrew-mac-os/  This is a very reputable repository of all sorts of Mac/Linux tools.
+Next install Homebrew. For background, see https://brew.sh/  and  https://osxdaily.com/2018/03/07/how-install-homebrew-mac-os/  Homebrew is a very reputable repository of all sorts of Mac/Linux tools.
 
-To install Homebrew, use: 
+To install Homebrew, as per the main page https://brew.sh/ , use: 
 ```
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```  
-You may need your system administrator password. This will take a few minutes to download and build.
+You may need your system administrator password. This will take a couple of minutes to download and configure itself. On an Intel Mac, brew should end up in /usr/local/Homebrew. On an Apple Silicon (M1/M2) Mac it should end up in /opt/homebrew. This allows Intel and ARM brew code to co-exist. 
 
-Type `brew` to be sure you have it, and can find it in your search PATH. For good measure type `brew update` to be sure it's up-to-date. My `brew --version` was 2.5.8.
+Type `brew` to be sure you have it, and can find it in your search PATH. `brew config` will show useful info. `brew list` will show the packages you have installed under brew - possibly none at this stage.
 
-Next install cmake with `brew install cmake`.  Type `cmake` , `cmake --version` , to check all is good. My version was 3.19.0-rc2.
+Next install cmake with `brew install cmake`.  Try `cmake` , `cmake --version`.
 
-Now install bison with `brew install bison`. The install may end with a suggested command to ensure that this bison (and not some older one you may already have) is found first in your search PATH. Example:
+Now install bison with `brew install bison`. The install may end with a suggested command to ensure that this bison (and not some older one the Mac has) is found first in your search PATH. Example:
 ```
 echo 'export PATH="/usr/local/opt/bison/bin:$PATH"' >> /Users/myusername/.bash_profile
 ```
-Issue that command in the Terminal, start a new Terminal tab with Cmd-T (to force a new shell to start and use the new PATH), and check all good with `bison --version`. Mine was 3.7. You can check your PATH environment variable with `printenv PATH`. These are the locations the bash or zsh shell searches for commands.
+Issue that command in the Terminal, or edit your ~/.bash_profile, and start a new Terminal tab with Cmd-T, and check with `bison --version`. The Mac default is very old, bison 2.3. This doesn't work for a nedit-ng build anymore.
 
-(Note, Mac OS has an older version of Bison installed as standard, Bison 2.3 from 2005. This used to work for building nedit-ng but doesn't any longer, you will need to install a newer version).
+Next install the Boost C++ library with `brew install boost`. Again there may be an addition to your PATH suggested. `brew info boost` will give you the version.
 
-Next install the Boost C++ library with `brew install boost`. Again there may be an addition to your PATH suggested. `brew info boost` said 1.74.0.
-
-Next install the latest Qt5 library with `brew install qt5`. There may be an addition to PATH suggested. `brew info qt` said 5.15.1. 
+Next install the latest Qt5 library with `brew install qt5`. There may be an addition to PATH suggested. Try `brew info qt5`. Note that `brew install qt` will get you qt6, not what we need.
 
 Now we have all the tools and libaries. Build and install nedit-ng with ..
 ```
@@ -43,11 +41,10 @@ mkdir build
 cd build
 cmake ..
 make               // There may be a number of "deprecated" and "cast" warnings, these are ok
-make install       // Optional. Copies the binaries to /usr/local/bin
+make install       // Optional. Copies the binaries to /usr/local/bin. You can manually copy them where you prefer.
 ```
 
-Copy the binaries `nedit-ng`, `nc-ng` , `nedit-import` to where you would like them, perhaps `$HOME/mybin`, or `/usr/local/bin`. Make sure that location is in your PATH.
-
+Copy the binaries `nedit-ng`, `nc-ng` , `nedit-import` to where you would like them, eg. `$HOME/mybin`, or `/usr/local/bin`.
 
 *  Import your old nedit settings and macros with `nedit-import nedit.rc`
 *  Set preferred font and size from the Nedit-ng Preferences menu.
@@ -58,18 +55,14 @@ All done !
 ***
 ### Catalina 10.15.7
 
-Macbook Pro with MacOS Catalina 10.15.7, Xcode already installed and multitudes of software and tools. Nov 2020.
+Macbook Pro with MacOS Catalina 10.15.7, Nov 2020.
 
 Xcode Command-Line tools were already installed.
 
-Download the nedit-ng source as above, and unzip.
-
-Cmake was already installed as a full Gui aplication from https://cmake.org/  We only need the command-line tools here. Add these to your path in `$HOME/.bash_profile` with a line like:
-`PATH=/Applications/CMake.app/Contents/bin:$PATH:`
-This will put the tools in front of any older version that may already be on your PATH.  
+Download the nedit-ng source as above, and unzip. 
 
 Install Homebrew as above. 
-Install Bison (optional), Boost, Qt5 as above with the `brew` command. 
+Install cmake, bison, boost, qt5 as above with the `brew` command. 
 Build nedit-ng as above.
 
 Note, as per Issue 174  ( https://github.com/eteran/nedit-ng/issues/174 ) if the build fails, you may need to set some env vars before you run cmake. This is based on Boost and QT5 having been installed by Homebrew. Adjust the paths as needed.
@@ -80,8 +73,6 @@ export Qt5_DIR=/usr/local/Cellar/qt/5.15.1
 
 ***
 ### Big Sur 11.1, 11.2, 11.3.1, 11.5
-
-The same Macbook Pro upgraded to MacOS Big Sur 11.1, 11.2, 11.3.1, 11.5
 
 11.5 build, 23 July 21.
 
@@ -102,7 +93,7 @@ _To do: Put the whole sequence as one list, just for reference. But don't recomm
 ***
 ### Monterey 12.3.1 on an Apple M1 CPU
 
-The only difference with this combination seems to be that Homebrew is now installed into /home/homebrew instead of /usr/local (that might be configurable, I didn't check). After installing the usual packages I updated the Makefile below to make that path switch easier to do, and the result builds and runs fine on the ARM64 M1 CPU.
+The only difference with this combination seems to be that Homebrew is now installed into /opt/homebrew instead of /usr/local (that might be configurable, I didn't check). After installing the usual packages I updated the Makefile below to make that path switch easier to do, and the result builds and runs fine on the ARM64 M1 CPU.
 
 Versions used on 2022-04-17:
  * cmake version 3.23.1
