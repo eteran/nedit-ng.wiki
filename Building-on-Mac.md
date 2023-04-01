@@ -208,11 +208,11 @@ bison  3.8.2                   ( bison --version )
 boost  1.81.1                  ( brew info boost )
 Qt     5.15.8                  ( brew info Qt5   )
 XCode  14.3                    ( xcodebuild -version )
-
+```
 The version of nedit-ng is still 2020.1, I think we need a 2023.1 soon ! 
 
 All builds and runs fine. I don't use many of the most recent features and fixes so can't confirm those.
-```
+
 ***
 
 
