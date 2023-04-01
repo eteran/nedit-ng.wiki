@@ -196,8 +196,27 @@ All these installed into /opt/homebrew. The brew packages are all arm64. The mak
 Versions: cmake 3.24.1, bison 3.8.2, boost 1.79.0, qt5 5.15.5, xcode-select 2395 (13.4)
 
 Note if you try to copy over Intel/x86_64 nedit-ng binaries from another Apple Silicon m/c, built with some x86_64 tools and libs, and think that Rosetta will save you, you could waste hours adjusting PATH to libraries etc. I recommend to just build nedit from scratch in situ, as above. Maybe that's obvious.
- 
-Useful info:
+
+***
+### Ventura 3.3 on Apple Silicon
+
+01Apr23: Rebuilt a download of 31Mar23 on M1 Pro. Same process as above. Revs of tools:
+```
+brew   4.0.10                  ( brew --version  )
+cmake  3.24.1                  ( cmake --version )
+bison  3.8.2                   ( bison --version )
+boost  1.81.1                  ( brew info boost )
+Qt     5.15.8                  ( brew info Qt5   )
+XCode  14.3                    ( xcodebuild -version )
+
+The version of nedit-ng is still 2020.1, I think we need a 2023.1 soon ! 
+
+All builds and runs fine. I don't use many of the most recent features and fixes so can't confirm those.
+```
+***
+
+
+Useful Mac build info:
  * https://earthly.dev/blog/homebrew-on-m1/
  * https://github.com/orgs/Homebrew/discussions/545  and search for other related discussions
  * https://docs.brew.sh/FAQ#why-is-the-default-installation-prefix-opthomebrew-on-apple-silicon and other topics on this FAQ page
