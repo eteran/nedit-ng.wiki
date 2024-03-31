@@ -198,7 +198,7 @@ Versions: cmake 3.24.1, bison 3.8.2, boost 1.79.0, qt5 5.15.5, xcode-select 2395
 Note if you try to copy over Intel/x86_64 nedit-ng binaries from another Apple Silicon m/c, built with some x86_64 tools and libs, and think that Rosetta will save you, you could waste hours adjusting PATH to libraries etc. I recommend to just build nedit from scratch in situ, as above. Maybe that's obvious.
 
 ***
-### Ventura 3.3 on Apple Silicon
+### Ventura 13.3 on Apple M1 Silicon
 
 01Apr23: Rebuilt a download of 31Mar23 on M1 Pro. Same process as above. Revs of tools:
 ```
@@ -213,6 +213,39 @@ The version of nedit-ng is still 2020.1, I think we need a 2023.1 soon !
 
 All builds and runs fine. I don't use many of the most recent features and fixes so can't confirm those.
 
+***
+### Sonoma 14.4.1 on Apple M1 Silicon
+
+31Mar24: Rebuild nedit-ng on Sonoma 14.4.1, M1 silicon. (Macbook Pro M1 Pro - too many Pro's there)
+
+Update tools:
+
+```
+brew update
+brew upgrade
+brew --version: now 4.2.15
+
+cmake had somehow gone AWOL, so ..
+brew install cmake   
+
+cmake --version:     3.24.1
+bison --version:     3.8.2
+brew info boost:     1.84.0_1
+brew info Qt5:       5.15.13
+xcodebuild -version: 15.1
+
+Ensure /usr/local/opt/cmake,bison,qt@5 are in PATH (.bashrc or .zshrc)
+
+cd nedit-ng-master
+mkdir build
+cd build
+cmake ..
+make ( or make -j 4, or make -j )
+make install (copies nedit-ng,nc-ng,nedit-import to /usr/local/bin)
+ or copy these binaries where you prefer, eg. ~/mybin
+```
+
+All seems to work fine. Thanks again Evan.
 ***
 
 
