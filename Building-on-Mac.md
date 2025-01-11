@@ -1,3 +1,5 @@
+**NOTE**: the requirement on boost (and related setup steps) only applies to versions 2025.1 and earlier. The latest master no longer has any requirement on boost.
+
 Several builds are described below in detail, in case they assist someone.
 
 Once nedit-ng is installed, you will want to change Apple's `⌘H` key-binding to be able to use "Find Selection" in Nedit-ng, otherwise your window disappears every time you try to do a search! In System Preferences go to Keyboard, Shortcuts, App Shortcuts and add an All Applications shortcut for `Hide nedit-ng`. I set it to Shift+Option+Command+H `⌥⇧⌘H` but I never normally use these OS "Hide " keystrokes anyway so almost anything obscure would work for me. (Note, the exact phrase `Hide nedit-ng` is replacing a system-wide `Hide` binding of `⌘H` with a specific binding for nedit-ng .. which you may then choose not to use). 
