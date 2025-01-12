@@ -251,6 +251,28 @@ make install (copies nedit-ng,nc-ng,nedit-import to /usr/local/bin)
 
 All seems to work fine. Thanks again Evan.
 ***
+### Sequoia 15.2
+12 Jan 25: Diving in with a 2025.1 build. Currently battling this ..
+```
+CMake Error at Util/CMakeLists.txt:3 (find_package):
+  By not providing "FindQt5.cmake" in CMAKE_MODULE_PATH this project has
+  asked CMake to find a package configuration file provided by "Qt5", but
+  CMake did not find one.
+
+  Could not find a package configuration file provided by "Qt5" (requested
+  version 5.5.0) with any of the following names:
+
+    Qt5Config.cmake
+    qt5-config.cmake
+
+  Add the installation prefix of "Qt5" to CMAKE_PREFIX_PATH or set "Qt5_DIR"
+  to a directory containing one of the above files.  If "Qt5" provides a
+  separate development package or SDK, be sure it has been installed.
+```
+
+More soon ...
+
+***
 
 
 Useful Mac build info:
