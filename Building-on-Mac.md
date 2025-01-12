@@ -1,6 +1,6 @@
 **NOTE**: the requirement on boost (and related setup steps) only applies to versions 2025.1 and earlier. The latest master no longer has any requirement on boost.
 
-Several builds are described below in detail, in case they assist someone.
+The builds below are described in detail, in case this assists someone.
 
 Once nedit-ng is installed, you will want to change Apple's `⌘H` key-binding to be able to use "Find Selection" in Nedit-ng, otherwise your window disappears every time you try to do a search! In System Preferences go to Keyboard, Shortcuts, App Shortcuts and add an All Applications shortcut for `Hide nedit-ng`. I set it to Shift+Option+Command+H `⌥⇧⌘H` but I never normally use these OS "Hide " keystrokes anyway so almost anything obscure would work for me. (Note, the exact phrase `Hide nedit-ng` is replacing a system-wide `Hide` binding of `⌘H` with a specific binding for nedit-ng .. which you may then choose not to use). 
 
@@ -251,27 +251,36 @@ make install (copies nedit-ng,nc-ng,nedit-import to /usr/local/bin)
 
 All seems to work fine. Thanks again Evan.
 ***
-### Sequoia 15.2
-12 Jan 25: Diving in with a 2025.1 build. Currently battling this ..
+
+### Sequoia 15.2, first release of 2025.1
+
+12 Jan 25: Diving in to a hot-off-the press 2025.1 build. On M1 Apple silicon.
+
+Tools:
+ 
 ```
-CMake Error at Util/CMakeLists.txt:3 (find_package):
-  By not providing "FindQt5.cmake" in CMAKE_MODULE_PATH this project has
-  asked CMake to find a package configuration file provided by "Qt5", but
-  CMake did not find one.
-
-  Could not find a package configuration file provided by "Qt5" (requested
-  version 5.5.0) with any of the following names:
-
-    Qt5Config.cmake
-    qt5-config.cmake
-
-  Add the installation prefix of "Qt5" to CMAKE_PREFIX_PATH or set "Qt5_DIR"
-  to a directory containing one of the above files.  If "Qt5" provides a
-  separate development package or SDK, be sure it has been installed.
+cmake --version       3.31.4
+bison --version:      3.8.2
+brew info boost:      1.87.0
+brew info Qt5:        5.15.16
+xcodebuild -version:  16.2
 ```
 
-More soon ...
+Build:
+```
+cd nedit-ng.2025.1
+mkdir build
+cd build
+cmake ..
+make (or make -j)
+make install (copies nedit-ng,nc-ng,nedit-import to /usr/local/bin)
+ or copy these binaries where you prefer, eg. ~/mybin
 
+file nc-ng nedit-ng nedit-import 
+  all  Mach-O 64-bit executable arm64
+
+```
+All working fine so far, but my nedit-ng usage is very basic. Thanks as always Evan, and contributors.
 ***
 
 
