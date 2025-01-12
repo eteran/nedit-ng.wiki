@@ -235,9 +235,11 @@ bison --version:     3.8.2
 brew info boost:     1.84.0_1
 brew info Qt5:       5.15.13
 xcodebuild -version: 15.1
+```
+The build:
 
 Ensure /usr/local/opt/cmake,bison,qt@5 are in PATH (.bashrc or .zshrc)
-
+```
 cd nedit-ng-master
 mkdir build
 cd build
